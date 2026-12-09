@@ -24,7 +24,7 @@ from .objects import (build_atk_4materials, build_atk_button, build_atk_canister
                       build_character_totem, build_decal_branding, build_object_glass, build_progress_light,
                       build_props01, build_props_cloth, build_flag, build_vegetation,
                       build_tree_trunk, build_trims, build_spline_cable, build_decal_pom_masked,
-                      build_2layer_blend, build_decal_grunge)
+                      build_2layer_blend, build_decal_grunge, build_arena_sack, build_hologram_wireframe)
 
 BUILDERS = {
     defaults.LAYERED: lambda ctx: build_layered(ctx, old_gen=False),
@@ -77,6 +77,8 @@ BUILDERS = {
     defaults.OBJ_POM_DECAL: build_decal_pom_masked,
     defaults.OBJ_2LAYER: build_2layer_blend,
     defaults.OBJ_GRUNGE: build_decal_grunge,
+    defaults.OBJ_ARENA_SACK: build_arena_sack,
+    defaults.OBJ_HOLOGRAM: build_hologram_wireframe,
     defaults.GENERIC: build_generic,
 }
 

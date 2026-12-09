@@ -35,6 +35,12 @@ CATALOG = [
     ("Arena Carryables", "Oil Barrel", ATK + "ATK_BarrelOil_01/BP_ATK_OilBarrel_01"),
     ("Arena Carryables", "Toxic Gas Barrel", ATK + "ATK_BarrelToxic_01/BP_ATK_ToxicGasBarrel_01"),
     ("Arena Carryables", "Fire Extinguisher (Powder Barrel)", ATK + "ATK_FireExtinguisher_01/BP_ATK_FireExtinguisher_01"),
+    # the balloon-lifted crates that drop barrels (standard, Arena hologram, fantasy wooden)
+    *[("Hanging Crates", kind + style, ATK + "ATK_SuspendedObjects/BP_" + prefix + "SuspendedObject_" + bp)
+      for prefix, style in (("ATK_", ""), ("Arena_ATK_", " (Arena)"), ("ATK_Fantasy_", " (Fantasy)"))
+      for kind, bp in (("Goo Barrels", "GooBarrels"), ("Oil Barrels", "OilBarrels"),
+                       ("Toxic Gas Barrels", "ToxicGasBarrels"), ("Glitch Barrels", "GlitchBarrels"),
+                       ("Gas Canisters", "GasCanister"), ("Fire Extinguishers", "FireExtinguishers"))],
     ("Gameplay Objects", "Jump Pad", GAME + "Gameplay/BP_JumpPad"),
     ("Gameplay Objects", "Jump Pad (Omni-Directional)", ATK + "ATK_Jumppad_02/BP_ATK_OmniDirectionalJumpPad_01"),
     ("Gameplay Objects", "Zipline Anchor A", ATK + "ATK_Zipline_02/BP_ATK_Zipline_02_A"),
@@ -150,7 +156,11 @@ def _parts(root, obj, finder):
 
 
 def export_paths(root, obj):
-    return [obj["path"] + ".uasset"]
+    paths = [obj["path"] + ".uasset"]
+    if "/ATK_SuspendedObjects/" in obj["path"]:
+        # the arena sponsor colours aren't referenced by the crate itself
+        paths.append(GAME + "Textures/Sponsors/T_SponsorColorTable.uasset")
+    return paths
 
 
 def status(root, obj):

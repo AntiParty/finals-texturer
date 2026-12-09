@@ -122,6 +122,8 @@ OBJ_CABLE = "OBJ_CABLE"        # M_SplineThicken (cable bundles)
 OBJ_POM_DECAL = "OBJ_POM_DECAL"  # M_Decals_POM_Masked (mesh decals, roof trims)
 OBJ_2LAYER = "OBJ_2LAYER"      # M_2LayerBlend_01 (base layer only, approximate)
 OBJ_GRUNGE = "OBJ_GRUNGE"      # M_Decals_Grunge_Atlas_01 (dirt / leak mesh decals)
+OBJ_ARENA_SACK = "OBJ_ARENA_SACK"  # M_ATK_Arena_SuspendableSacks (Arena hanging barrel crates)
+OBJ_HOLOGRAM = "OBJ_HOLOGRAM"  # M_MeshHologram_WireframeGlitch (outline around them, approximate)
 HIDDEN = "HIDDEN"            # eye shadow shell / wet eye edge: screen-space effects, left invisible
 GENERIC = "GENERIC"          # anything else: guess from texture names
 
@@ -172,6 +174,8 @@ _KNOWN = [
     ("m_decals_branding", OBJ_DECAL, "M_Decals_Branding"),
     ("m_atk_button", OBJ_BUTTON, "M_ATK_Button"),
     ("m_props_cloth", OBJ_CLOTH, "M_Props_Cloth_01"),
+    ("m_atk_arena_suspendablesacks", OBJ_ARENA_SACK, "M_ATK_Arena_SuspendableSacks"),
+    ("m_meshhologram_wireframe", OBJ_HOLOGRAM, "M_MeshHologram_WireframeGlitch"),
     ("m_flag", OBJ_FLAG, "M_Flag"),
     ("m_props_01", OBJ_PROPS, "M_Props_01"),
     ("m_vegetation_grass", OBJ_VEG, "M_Vegetation_Grass"),

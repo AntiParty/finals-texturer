@@ -78,6 +78,15 @@ def _atlas_decal(ctx, path):
     return ctx.tex(path, data=False, packed=True, vector=vec, label=f"Decal atlas (cell {pos})")
 
 
+def _inside_decal(ctx, alpha):
+    """alpha, only where UV channel 2 is within the one decal cell (not its neighbours in the atlas)."""
+    nb = ctx.nb
+    x, y, _z = nb.separate(ctx.uv(detail=True))
+    for v in (x, y):
+        alpha = nb.mul(alpha, nb.mul(nb.math("GREATER_THAN", v, 0.0), nb.math("LESS_THAN", v, 1.0)))
+    return alpha
+
+
 def _apply_decal(ctx, color, rough, metal, decal, alpha=None):
     """Lay a decal over colour / roughness / metal. Returns (colour, roughness, metal, alpha)."""
     p, nb = ctx.p, ctx.nb
@@ -745,12 +754,86 @@ def build_props_cloth(ctx):
         color = spo
     rough = nb.mul(ca if ca is not None else 0.5, s("Roughness", 0.5))
     det, color, rough = _detail_layer(ctx, color, rough)
+    metal = 0.0
+    # label decal (hanging barrel crates: the icon of what they drop)
+    dpath = _t(p, "DecalCR") if p.sw("ActivateDecal", False) else None
+    decal = _atlas_decal(ctx, dpath) if dpath else None
+    if decal is not None:
+        color, rough, metal, a = _apply_decal(ctx, color, rough, metal, decal,
+                                              alpha=_inside_decal(ctx, decal.outputs["Alpha"]))
+        glow = s("Decal Emissive Multiply", 0.0)
+        if p.sw("ActivateDecalBaseColorEmissive") and glow:
+            de = nb.mix((0, 0, 0, 1), decal.outputs["Color"], a)
+            nb.feed(bsdf.inputs["Emission Color"], nb.mix(de, (glow, glow, glow, 1.0), 1.0, "MULTIPLY"))
+            nb.feed(bsdf.inputs["Emission Strength"], 1.0)
     nb.feed(bsdf.inputs["Base Color"], nb.mix(color, (0, 0, 0, 1), 0.0, clamp_result=True))
     nb.feed(bsdf.inputs["Roughness"], nb.math("ADD", rough, 0.0, clamp=True))
-    nb.feed(bsdf.inputs["Metallic"], 0.0)
+    nb.feed(bsdf.inputs["Metallic"], metal)
     if noh is not None:
         nb.feed(bsdf.inputs["Normal"], _normal_with_detail(ctx, noh.outputs["Color"], det, s("NormalIntensity", 1.0)))
     ctx.finish()
+
+
+def build_arena_sack(ctx):
+    """M_ATK_Arena_SuspendableSacks (the Arena version of the hanging barrel crates), from the compiled
+    shader. Color = colour + roughness A; lerp(S, lerp(Color, T, m), m) with m = ColorMask R, T / S =
+    Color overlay-tinted by ColorTint / SecondaryColorTint. Icon decal as on the barrels. Glows
+    EmissiveColor x the daytime strength, plus the decal x DecalEmissiveMultiplier x DecalEmissiveTint.
+    The animated glitch and the subsurface are left out."""
+    p, nb = ctx.p, ctx.nb
+    s = p.s
+    bsdf = ctx.bsdf()
+    cc, ca = _color_tex(ctx, _t(p, "Color"), data=False, packed=True, label="Color (roughness A)")
+    c = cc if cc is not None else (0.5, 0.5, 0.5, 1.0)
+    prim = _overlay(nb, c, _col(p.v("ColorTint", (0.5, 0.5, 0.5, 1))), label="ColorTint")
+    sec = _overlay(nb, c, _col(p.v("SecondaryColorTint", (0.5, 0.5, 0.5, 1))), label="SecondaryColorTint")
+    mt = ctx.tex(_t(p, "ColorMask"), data=True, label="ColorMask")
+    if mt is not None:
+        m, _g, _b = nb.separate(mt.outputs["Color"])
+        color = nb.mix(sec, nb.mix(c, prim, m), m, label="Two-tone (ColorMask)")
+    else:
+        color = sec
+    rough = nb.mul(ca if ca is not None else 0.5, s("Roughness", 1.0))
+    metal = 0.0
+    day = s("Emissive Day Strength", 0.2)
+    ec = p.v("EmissiveColor", (0.0, 0.0, 0.0, 1.0))
+    emission = (ec[0] * day, ec[1] * day, ec[2] * day, 1.0)
+    dpath = _t(p, "DecalCR")
+    decal = _atlas_decal(ctx, dpath) if dpath else None
+    if decal is not None:
+        color, rough, metal, a = _apply_decal(ctx, color, rough, metal, decal,
+                                              alpha=_inside_decal(ctx, decal.outputs["Alpha"]))
+        mult = s("DecalEmissiveMultiplier", 0.2)
+        dt = p.v("DecalEmissiveTint", (1, 1, 1, 1))
+        de = nb.mix((0, 0, 0, 1), decal.outputs["Color"], a)
+        de = nb.mix(de, (dt[0] * mult, dt[1] * mult, dt[2] * mult, 1.0), 1.0, "MULTIPLY", label="Decal glow")
+        emission = nb.mix(emission, de, 1.0, "ADD")
+    noh = ctx.tex(_t(p, "NOH"), data=True, packed=True, label="NOH")
+    if noh is not None:
+        normal, _mask = _packed_normal(ctx, noh)
+        nb.feed(bsdf.inputs["Normal"], normal)
+    nb.feed(bsdf.inputs["Base Color"], color)
+    nb.feed(bsdf.inputs["Roughness"], rough)
+    nb.feed(bsdf.inputs["Metallic"], metal)
+    nb.feed(bsdf.inputs["Emission Color"], emission)
+    nb.feed(bsdf.inputs["Emission Strength"], 1.0)
+    ctx.finish()
+
+
+def build_hologram_wireframe(ctx):
+    """M_MeshHologram_WireframeGlitch (glowing outline around the Arena crates): added light in
+    GridColor. Approximate: the game ships no PC shader for it, and its scrolling glitch is left out."""
+    p, nb = ctx.p, ctx.nb
+    em = nb.node("ShaderNodeEmission")
+    nb.feed(em.inputs["Color"], ctx.param_color("GridColor", p.v("GridColor", (1.0, 1.0, 1.0, 1.0))))
+    nb.feed(em.inputs["Strength"], 3.0 * p.s("EmissiveBaseIntensity", 0.7))
+    clear = nb.node("ShaderNodeBsdfTransparent")
+    add = nb.node("ShaderNodeAddShader")
+    nb.feed(add.inputs[0], clear.outputs[0])
+    nb.feed(add.inputs[1], em.outputs[0])
+    out = nb.node("ShaderNodeOutputMaterial")
+    nb.feed(out.inputs["Surface"], add.outputs[0])
+    ctx.finish(two_sided=True, blended=True)
 
 
 def build_flag(ctx):
