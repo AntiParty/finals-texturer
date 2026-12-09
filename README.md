@@ -108,7 +108,6 @@ You don't need to export anything from FModel up front: pick an item and click *
 
 - **Emotes** tab: play the game's emotes on your character.
 - **Lobby** tab: the home-screen stage with its camera and lights.
-- **Studio** tab: light and render a thumbnail or transparent PNG.
 - **First Person** mode in the Posing tab.
 - **Sights and reticles** for weapons.
 - **Save Outfit / Load Outfit**: keep a character's look in a small file.

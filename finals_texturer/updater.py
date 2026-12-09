@@ -203,6 +203,13 @@ def draw_banner(layout):
     row.operator("wm.url_open", text="What's New", icon="URL").url = _state["url"]
 
 
+def draw_version(layout):
+    """Which build this is, for bug reports (see CHANGELOG.md)."""
+    row = layout.row()
+    row.alignment = "RIGHT"
+    row.label(text=f"Version {_fmt(current_version())}")
+
+
 def draw_prefs(layout, prefs):
     box = layout.box()
     row = box.row()

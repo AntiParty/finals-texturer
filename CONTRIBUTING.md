@@ -48,7 +48,7 @@ UV quirks, how materials are built) that are easy to get wrong.
 - Branch from `main`; one topic per PR.
 - If the add-on's behaviour changes, bump the version in **both** `finals_texturer/blender_manifest.toml` and
   `bl_info` in `finals_texturer/__init__.py` (the release workflow fails when they differ). A maintainer can do
-  this when merging if you prefer.
+  this when merging if you prefer. Add the change to `CHANGELOG.md`, which also explains the numbering.
 - Describe what you checked: items imported, `check_items.py` numbers for shader changes, before / after
   screenshots next to the store image.
 - Releases are made by the maintainers: pushing a new version to `main` publishes `v<version>` on GitHub.

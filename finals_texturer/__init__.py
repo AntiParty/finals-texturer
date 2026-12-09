@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Finals Texturer",
     "author": "Finals Texturer contributors",
-    "version": (0, 26, 0),
+    "version": (1, 0, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Finals",
     "description": "Imports The Finals clothing (.psk) and rebuilds its layered materials from FModel exports",
@@ -17,7 +17,7 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
 from . import (browse, character, clothing_tab, emotes_tab, exporter, first_person, firstrun, importer, library_ui, lobby_tab, objects_tab,
-               outfits, poses_tab, rigging, search, studio, teams, ui, updater, weapons)
+               outfits, poses_tab, rigging, search, teams, ui, updater, weapons)
 from .ue_assets import AssetFinder, Log
 
 ADDON_ID = __package__ or __name__
@@ -220,8 +220,6 @@ class FT_PT_panel(bpy.types.Panel):
             lay.label(text="Set the Exports folder above first", icon="INFO")
         elif tab == "CHARACTER":
             character.draw(lay, context)
-        elif tab == "STUDIO":
-            studio.draw(lay, context)           # works on whatever is in the scene
         elif tab == "WEAPONS":
             weapons.draw(lay, context)
         elif tab == "OBJECTS":
@@ -239,6 +237,7 @@ class FT_PT_panel(bpy.types.Panel):
         else:
             clothing_tab.draw(lay, context)
         ui.draw_footer(lay)
+        updater.draw_version(lay)
 
 
 def _menu_import(self, context):
@@ -269,7 +268,6 @@ def register():
     lobby_tab.register(_root, _report)
     first_person.register(_root, _report)
     rigging.register()
-    studio.register()
     bpy.types.WindowManager.ft_tab = EnumProperty(
         name="Tab",
         items=(("CHARACTER", "Character", "Body, face and body type", "USER", 0),
@@ -283,8 +281,7 @@ def register():
                 "ANIM", 7),
                ("LOBBY", "Lobby", "The game's home-screen stage with its camera and lights, for your own character",
                 "WORLD", 8),
-               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4),
-               ("STUDIO", "Studio", "Pose, light and render a thumbnail or a transparent PNG of what you imported", "CAMERA_DATA", 6)))
+               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4)))
     bpy.types.Scene.ft_number = IntProperty(
         name="Number decals", min=0, max=99, default=8, update=_set_numbers,
         description="Number shown by number decals (jersey numbers etc.). The game sets it per "
@@ -294,7 +291,6 @@ def register():
 
 def unregister():
     outfits.unregister()
-    studio.unregister()
     clothing_tab.unregister()
     library_ui.unregister()
     rigging.unregister()
