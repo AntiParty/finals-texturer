@@ -46,9 +46,9 @@ sealed class Setup
         {
             game = per.Properties().FirstOrDefault(p => SamePath(p.Name, s.GameDir))?.Value as JObject;
             // FModel last used another game: take the folder set up for The Finals
-            if (game == null || !IsFinals(game))
+            if (game == null || !IsFinals(s.GameDir, game))
             {
-                var finals = per.Properties().FirstOrDefault(p => p.Value is JObject o && IsFinals(o) && Directory.Exists(p.Name));
+                var finals = per.Properties().FirstOrDefault(p => p.Value is JObject o && IsFinals(p.Name, o) && Directory.Exists(p.Name));
                 if (finals != null) { game = (JObject)finals.Value; s.GameDir = finals.Name; }
             }
         }
@@ -116,8 +116,12 @@ sealed class Setup
         return hits.OrderByDescending(f => f.LastWriteTimeUtc).Select(f => f.FullName).FirstOrDefault() ?? "";
     }
 
-    static bool IsFinals(JObject o) =>
-        ((string?)o["GameName"] ?? "").Contains("Finals", StringComparison.OrdinalIgnoreCase);
+    // FModel can save a folder under another game's name, so the folder itself counts too
+    // ("Discovery" is The Finals' project folder)
+    static bool IsFinals(string dir, JObject o) =>
+        ((string?)o["GameName"] ?? "").Contains("Finals", StringComparison.OrdinalIgnoreCase)
+        || dir.Replace('/', '\\').Contains(@"\Discovery\Content\Paks", StringComparison.OrdinalIgnoreCase)
+        || dir.Split('\\', '/').Contains("The Finals", StringComparer.OrdinalIgnoreCase);
 
     static bool SamePath(string a, string b) =>
         string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b.Length > 0 ? b : ".").TrimEnd('\\', '/'),

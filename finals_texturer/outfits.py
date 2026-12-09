@@ -60,6 +60,8 @@ def collect(context):
     """The outfit as a dict, plus notes about what was left out. Raises ValueError when there's nothing to save."""
     body = find_character(context)
     meshes = list(rigging.meshes_using_armature(body)) if body is not None else []
+    if body is not None:                                            # hats, hair, wings: parented to a bone, not skinned
+        meshes += [o for o in body.children if o.type == "MESH" and o.parent_type == "BONE" and o not in meshes]
     meshes += [o for o in context.selected_objects if o.type == "MESH" and o not in meshes]
     skins, skipped = [], 0
     for o in meshes:
