@@ -16,6 +16,11 @@ def _get(name, build):
     ng = bpy.data.node_groups.get(name)
     if ng is not None and ng.get(_TAG) == VERSION:
         return ng
+    if ng is not None:
+        # An older version of this group. Emptying it in place would cut every connection into it from the
+        # materials already built (a sweater built yesterday turns white when today's hat rebuilds the group).
+        # Keep it for them under a versioned name; new materials get the fresh group below.
+        ng.name = f"{name} (v{ng.get(_TAG, 0)})"
     ng = new_group(name)
     build(ng)
     ng[_TAG] = VERSION

@@ -16,8 +16,8 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import (browse, character, clothing_tab, exporter, importer, library_ui, objects_tab, poses_tab, rigging,
-               search, ui, updater, weapons)
+from . import (browse, character, clothing_tab, exporter, importer, library_ui, objects_tab, outfits, poses_tab,
+               rigging, search, ui, updater, weapons)
 from .ue_assets import AssetFinder, Log
 
 ADDON_ID = __package__ or __name__
@@ -243,6 +243,7 @@ def register():
     updater.register(lambda: getattr(_prefs(None), "check_updates", True))
     library_ui.register(_root, ADDON_ID, _report)
     clothing_tab.register(_root, _report)
+    outfits.register(_root, _report)
     character.register(_root, _report)
     weapons.register(_root, _report)
     objects_tab.register(_root, _report)
@@ -266,6 +267,7 @@ def register():
 
 
 def unregister():
+    outfits.unregister()
     clothing_tab.unregister()
     library_ui.unregister()
     rigging.unregister()

@@ -164,6 +164,13 @@ names) into your FModel Export Folder. FModel doesn't have to be open.
   a button to take each off. Outfits put their body paint / makeup on the selected character too.
 - **Apply to Selected** puts the chosen skin's materials on items you already imported.
 - **Number decals** (jerseys etc.): the game sets the number per player, so you choose it in the panel.
+- **Save Outfit… / Load Outfit…** (Outfit file box): save what a character wears to a small `.ftoutfit` file and load it
+  into any other Blender file. Select the character (or its clothing) and click **Save Outfit…**: it stores the face,
+  body class and type, body paint / makeup, the number, and every clothing piece's skin, all as paths inside your
+  Exports folder (no personal folders, no game files). **Load Outfit…** imports the character and each piece with its
+  skin and attaches it, like the Character and Clothing tabs do. Untick *Import the character* to put the clothing on
+  the character you selected. Pieces that aren't exported on that computer are skipped and listed in the log, with
+  the folders to export. Weapons, hand-made material tweaks, poses and the rig aren't saved.
 
 ### Weapons tab
 

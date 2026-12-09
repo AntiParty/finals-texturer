@@ -710,6 +710,8 @@ def draw(layout, context):
     op = row.operator(ui.FT_OT_show_image.bl_idname, text="", icon="IMAGE_DATA")
     op.path = img
     _draw_worn(layout, context)
+    from . import outfits                      # imported here: outfits.py uses this module's helpers
+    outfits.draw(layout, context)
     ui.draw_options(layout, context, "CLOTHING", lambda c: _draw_options(c, context))
 
 
