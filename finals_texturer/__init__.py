@@ -17,7 +17,7 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
 from . import (browse, character, clothing_tab, exporter, importer, library_ui, objects_tab, poses_tab, rigging,
-               search, ui, updater, weapons)
+               search, studio, ui, updater, weapons)
 from .ue_assets import AssetFinder, Log
 
 ADDON_ID = __package__ or __name__
@@ -211,6 +211,8 @@ class FT_PT_panel(bpy.types.Panel):
         tab = context.window_manager.ft_tab
         if tab == "RIGGING":
             rigging.draw(lay, context)
+        elif tab == "STUDIO":
+            studio.draw(lay, context)           # works on whatever is in the scene: no Exports folder needed
         elif not ok:
             lay.label(text="Set the Exports folder above first", icon="INFO")
         elif tab == "CHARACTER":
@@ -248,6 +250,7 @@ def register():
     objects_tab.register(_root, _report)
     poses_tab.register(_root, _report)
     rigging.register()
+    studio.register()
     bpy.types.WindowManager.ft_tab = EnumProperty(
         name="Tab",
         items=(("CHARACTER", "Character", "Body, face and body type", "USER", 0),
@@ -257,7 +260,9 @@ def register():
                 "ARMATURE_DATA", 2),
                ("POSES", "Posing", "Pose a character with the game's weapon stances and MVP poses, weapon in hand",
                 "POSE_HLT", 5),
-               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4)))
+               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4),
+               ("STUDIO", "Studio", "Lights, camera and a backdrop: render a thumbnail or a transparent PNG of what "
+                "you imported", "CAMERA_DATA", 6)))
     bpy.types.Scene.ft_number = IntProperty(
         name="Number decals", min=0, max=99, default=8, update=_set_numbers,
         description="Number shown by number decals (jersey numbers etc.). The game sets it per "
@@ -268,6 +273,7 @@ def register():
 def unregister():
     clothing_tab.unregister()
     library_ui.unregister()
+    studio.unregister()
     rigging.unregister()
     character.unregister()
     weapons.unregister()

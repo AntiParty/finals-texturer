@@ -27,6 +27,7 @@ against them, so items look the way they do in the store, not like flat texture 
   - [Weapons tab](#weapons-tab)
   - [Objects tab](#objects-tab)
   - [Posing tab](#posing-tab)
+  - [Studio tab](#studio-tab)
   - [Rigging tab](#rigging-tab)
   - [Tweaking materials](#tweaking-materials)
 - [Preferences](#preferences)
@@ -46,6 +47,7 @@ against them, so items look the way they do in the store, not like flat texture 
 | **Weapons** | Every weapon assembled from its parts, with any of its skins, including the rank skins (Gold, Platinum, Diamond, Ruby, Emerald) |
 | **Rigging** | Simplifies the game's body rig, attaches clothing to it, and can build an Auto-Rig Pro control rig |
 | **Posing** | The game's own weapon stances and end-of-match (MVP) poses on your character, with the weapon in its hands |
+| **Studio** | A camera, lights and backdrop set up around what you imported, and a one-click render for thumbnails and posts |
 | **Objects** | Cashout objectives (cashbox, vault, cashout station), death statues in every team colour, arena carryables, gameplay objects (jump pads, ziplines, ladders, cannon…) and about 440 props you can pick up or break |
 
 It also covers:
@@ -194,6 +196,29 @@ names) into your FModel Export Folder. FModel doesn't have to be open.
   put the pose back on. Light and Heavy bodies and both import sizes are supported.
 - **Rest Pose** puts the character back. Poses download with **Export Now** (they need FModel to have
   run once on this computer).
+
+### Studio tab
+
+For thumbnails and posts: it sets up a camera, lights and a backdrop around what you imported, and renders a PNG.
+
+- Select the items you want in the picture (with nothing selected it shoots the visible items you imported with
+  this add-on), choose a **format** (YouTube thumbnail 1280×720, Full HD, square, 4:5 portrait) and click
+  **Render Thumbnail**. It builds the studio first, so you don't need to do anything else.
+- **Backdrop**: *Transparent* (a PNG with alpha, for putting your own background behind it), a *solid colour*,
+  or a *glow* (a lighter centre fading to an edge colour). The backdrop is only seen by the camera: it never
+  changes how the subject is lit.
+- **Lighting**: neutral, warm, cool or dramatic (soft key light, red and blue rim lights). **Angle**: front,
+  three-quarter, low hero or high. **Subject on** moves the subject to the left or right, leaving room for a title.
+  **Fill** is how much of the picture the subject fills, **Lens** flattens or exaggerates it.
+- **Hide the rest of the scene** (on by default): while rendering, everything that isn't the subject or the studio
+  (floors, props, old lights) is hidden and then shown again, so the picture only has what you chose. Turn it off
+  to keep your own set or lighting in the shot.
+- The studio is ordinary Blender objects (collection **FT Studio**: a camera and four area lights), so you can still
+  move anything by hand, and **Build / Update Studio** re-fits it after you move the subject. **Remove Studio**
+  deletes it and restores your render settings, world and camera.
+- Images are saved as `thumbnail_001.png`, `_002`… in the folder you choose (empty: a `thumbnails` folder next
+  to the .blend file). Sizes follow the subject, so a ring and a whole character light and frame the same way, in
+  either import size. Rendering uses EEVEE; the **Samples** value trades speed for smoothness.
 
 ### Rigging tab
 
