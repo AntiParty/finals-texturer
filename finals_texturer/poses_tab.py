@@ -12,7 +12,7 @@ import os
 import zlib
 
 import bpy
-from bpy.props import BoolProperty, EnumProperty
+from bpy.props import BoolProperty, EnumProperty, PointerProperty
 
 from . import importer, posing, search, ui
 from .ue_assets import Log
@@ -115,8 +115,24 @@ def _selected_weapon(context, wid):
     return list(tops)
 
 
+def _instance_tops(obj):
+    """Top objects of the one weapon instance `obj` belongs to (climb to its weapon root)."""
+    wid = obj.get("ft_weapon")
+    while obj.parent is not None and obj.parent.get("ft_weapon") == wid:
+        obj = obj.parent
+    return [obj]
+
+
+def _picked_weapon(context):
+    """The in-scene weapon the user picked in the Posing tab (its instance's tops), or []."""
+    obj = getattr(context.scene, "ft_pose_weapon_obj", None)
+    if obj is None or not obj.get("ft_weapon") or obj.name not in context.view_layer.objects:
+        return []
+    return _instance_tops(obj)
+
+
 def _import_weapon(context, wid, log):
-    """Import the pose's weapon: the Weapons tab's skin when it's the same weapon, else the default."""
+    """Import the pose's weapon: the Weapons tab's skin and sight when it's the same weapon, else the defaults."""
     from . import weapons as wtab
     root = _root(context)
     w = wtab.weapon_by_id(root, wid)
@@ -128,7 +144,10 @@ def _import_weapon(context, wid, log):
         skin = wtab.skin_by_id(root, w, context.scene.ft_weapon_skin)
     if skin is not None and skin["id"] == wtab.DEFAULT_SKIN:
         skin = None
-    objs = wtab.import_weapon(context, w, skin, log)
+    sight = None
+    if getattr(context.scene, "ft_weapon", "") == wid and hasattr(context.scene, "ft_weapon_sight"):
+        sight = wtab.sight_by_id(wid, context.scene.ft_weapon_sight)       # the Weapons tab's sight too
+    objs = wtab.import_weapon(context, w, skin, log, sight)
     return _weapon_tops(objs)
 
 
@@ -145,21 +164,23 @@ def pose_character(context, pose, attach_weapon, log):
         bpy.ops.object.mode_set(mode="OBJECT")
     data = posing.apply(body, f, pose["path"], pose["weapon"], rig)
     msg = f"Posed '{body.name}'" + (" (Auto-Rig Pro controls)" if rig else "")
+    picked = _picked_weapon(context)                 # an in-scene weapon the user chose, if any
+    keep = set(picked)
     held = posing.attached_weapons(body)
     for wid, objs in held.items():
-        if wid != pose["weapon"]:
+        if wid != pose["weapon"] and not keep.intersection(objs):
             posing.detach(objs)
             msg += f"; took the {wid.rsplit('/', 1)[-1]} out of the hand"
-    if not pose["weapon"]:
+    if not pose["weapon"] and not picked:
         return body, rig, msg
-    objs = held.get(pose["weapon"]) or _selected_weapon(context, pose["weapon"])
+    objs = picked or held.get(pose["weapon"]) or _selected_weapon(context, pose["weapon"])
     if not objs and attach_weapon:
         objs = _import_weapon(context, pose["weapon"], log)
         if objs:
             msg += "; imported the weapon"
     if objs:
         posing.attach(body, objs, data)
-        msg += "; weapon in the right hand"
+        msg += "; used the scene weapon" if picked else "; weapon in the right hand"
     return body, rig, msg
 
 
@@ -271,6 +292,17 @@ class FT_OT_pose_reset(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class FT_OT_pose_clear_weapon(bpy.types.Operator):
+    """Clear the chosen in-scene weapon (go back to importing / using the selection)"""
+    bl_idname = "finals_texturer.pose_clear_weapon"
+    bl_label = "Clear"
+    bl_options = {"REGISTER", "INTERNAL"}
+
+    def execute(self, context):
+        context.scene.ft_pose_weapon_obj = None
+        return {"FINISHED"}
+
+
 def _find(context, query):
     q = query.lower().split()
     out = []
@@ -298,6 +330,10 @@ def export_paths(pose):
     return [pose["path"] + ".uasset"]
 
 
+def _is_weapon_obj(self, obj):
+    return bool(obj.get("ft_weapon"))
+
+
 def _draw_options(col, context):
     col.prop(context.scene, "ft_pose_attach")
 
@@ -309,6 +345,11 @@ def draw(layout, context):
     col = layout.column(align=True)
     col.prop(sc, "ft_pose_weapon", text="Weapon")
     col.prop(sc, "ft_pose", text="Pose")
+    if any(o.get("ft_weapon") for o in context.view_layer.objects):
+        row = col.row(align=True)
+        row.prop(sc, "ft_pose_weapon_obj", text="Use In Scene")
+        if sc.ft_pose_weapon_obj is not None:
+            row.operator(FT_OT_pose_clear_weapon.bl_idname, text="", icon="X")
     pose = _selected(context)
     if pose is not None and root:
         ok = os.path.isfile(pose_file(root, pose))
@@ -341,7 +382,7 @@ def draw(layout, context):
     ui.draw_options(layout, context, "POSES", lambda c: _draw_options(c, context))
 
 
-CLASSES = (FT_OT_pose_apply, FT_OT_pose_reset)
+CLASSES = (FT_OT_pose_apply, FT_OT_pose_reset, FT_OT_pose_clear_weapon)
 
 
 def register(root_getter, report):
@@ -358,11 +399,16 @@ def register(root_getter, report):
         name="Import Weapon If Needed", default=True,
         description="When neither the hand nor the selection has this weapon, import it (the Weapons tab's "
                     "skin if it's the same weapon, else the default) and put it in the right hand")
+    bpy.types.Scene.ft_pose_weapon_obj = PointerProperty(
+        name="Weapon in Scene", type=bpy.types.Object, poll=_is_weapon_obj,
+        description="Use this already-imported weapon (with its skin and sight) for the stance instead of "
+                    "importing a fresh one. Pick it from the list or with the eyedropper")
     search.add_tab("pose", _find, _pick, "Weapon or pose name")
 
 
 def unregister():
     search.remove_tab("pose")
+    del bpy.types.Scene.ft_pose_weapon_obj
     del bpy.types.Scene.ft_pose_attach
     del bpy.types.Scene.ft_pose
     del bpy.types.Scene.ft_pose_weapon

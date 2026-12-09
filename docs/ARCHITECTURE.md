@@ -37,10 +37,13 @@ format, so the add-on reads everything the same way whichever tool exported it.
 | `weapons.py` | Weapons tab: weapon list, skins, assembly of parts on sockets |
 | `objects_tab.py`, `blueprints.py` | Objects tab: catalogued objects assembled from Blueprints |
 | `posing.py`, `poses_tab.py` | Posing tab: `.psa` reader, pose maths, Auto-Rig Pro controls, weapon in hand |
+| `emotes_tab.py` | Emotes tab: the game's emotes by in-game name, played on a character with `posing.bake`; props browser |
+| `lobby_tab.py` | Lobby tab: builds the home-screen stage (wall, logo, floor, lights) and its camera from `lobby.json`, so your own character can be placed in it |
 | `rigging.py` | Rigging tab: simplify the game rig, attach pieces, Auto-Rig Pro Quick Rig |
 | `shapekeys.py` | Body-type and item shape keys |
 | `sockets.py` | Socket table (`data/sockets.json`) and static-mesh placement |
 | `library.py`, `library_ui.py`, `names.py` | In-game names: the shipped list (`data/names.json.gz`) and a library rebuilt from the user's exports |
+| `teams.py` | Team dropdown of the Weapons and Clothing tabs: esports team bundles (clothing, weapon skins, gadget skins, emotes, logos…), Ranked League rewards, per-team Export Now |
 | `search.py`, `browse.py` | Search box per tab, store-image browser |
 | `exporter.py` | Runs the bundled `ft_exporter` helper in the background |
 | `curves.py` | Bakes curve atlases (`CA_*`) that have no image file |
@@ -105,8 +108,11 @@ Generated from the game files with scripts in `dev_tools/`; **regenerate after g
 | File | Built by | Contents |
 |---|---|---|
 | `names.json.gz` | `dev_tools/shader_extract/build_names.py` (from a `Dump.cs` dump) | In-game names of every clothing item, outfit, weapon skin, face |
+| `team_extras.json` | `dev_tools/build_team_extras.py` (from exported data assets) | Esports team items that are neither clothing nor weapon skins; `dev_tools/add_new_items.py` merges items newer than `names.json.gz` into it |
 | `props.json` | `dev_tools/shader_extract/build_props.py` | Objects tab props catalogue |
 | `poses.json` | `dev_tools/build_poses.py` | Posing tab weapon stances and MVP poses |
+| `emotes.json` | `dev_tools/build_emotes.py` (from a `--dump` of `DataAssets/Emotes` and a `ft_exporter list`) | Emotes tab: every emote (name, description, icon, animation clips) and the emote props |
+| `lobby.json` | `dev_tools/build_lobby.py` (from the map exporter's `Frontend_work/placements.json`) | Lobby tab: stage meshes, lights, camera, character spot |
 | `sockets.json` | `dev_tools/build_sockets.py` | Character skeleton sockets and bone transforms |
 
 These hold names, paths and transforms only, never game assets.

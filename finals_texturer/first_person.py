@@ -17,7 +17,7 @@ import os
 
 import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 from . import importer, posing, poses_tab, ui
 from .ue_assets import Log
@@ -31,7 +31,14 @@ FP_CAMERA = "FP_Camera"
 FP_MASK = "FP Arms only"
 FP_GROUP = "FP_ArmsOnly"
 ARM_BONES = ("upperarm_", "lowerarm_", "hand_", "thumb_", "index_", "middle_", "ring_", "pinky_", TWIST_PREFIX)
-DUAL_BONES = ("weapon_mag",)          # dual weapons (.50 Akimbo): the second gun hangs on weapon_mag
+MOVING_BONES = ("weapon_mag", "weapon_bolt", "weapon_charge", "weapon_slide")   # follow reload / inspect clips
+DUAL_BONES = ("weapon_mag",)         # dual weapons (.50 Akimbo): the second gun hangs on weapon_mag
+
+# The game lines each sight up with the screen centre with offsets on the viewmodel (data/sights.json "view", read
+# from the weapon's DA_WeaponProperties): the sight's location offset always, its zoom offset while aiming, in view
+# space (X forward, Y right, Z up, cm), and it narrows the viewmodel's field of view when aiming.
+SIGHT_TAG = "Customization.Item.Attachment.Sight."
+ZOOM_FACTORS = {"Camera.Zoom.1Point25": 1.25, "Camera.Zoom.1Point5x": 1.5}
 
 _ctx = {"root": lambda context: "", "report": None}
 _items_keep = []
@@ -241,8 +248,22 @@ def link_weapon_bones(rig, weapon, enable=True):
         for c in [c for c in pb.constraints
                   if c.name.startswith(CONSTRAINT) or c.name == posing.SECOND_GUN_CONSTRAINT]:
             pb.constraints.remove(c)
-    if not enable or rig is None or not _is_dual(weapon):
+    if not enable or rig is None:
         return 0
+    if not _is_dual(weapon):
+        # Reload / inspect animations move the magazine (and bolt) bones: the weapon's own bones copy the
+        # rig's motion in LOCAL space (a change from rest: the two rigs' rest offsets differ by ~10 cm).
+        n = 0
+        for name in MOVING_BONES:
+            if name in weapon.pose.bones and name in rig.pose.bones:
+                pb = weapon.pose.bones[name]
+                pb.matrix_basis = Matrix.Identity(4)
+                c = pb.constraints.new("COPY_TRANSFORMS")
+                c.name = CONSTRAINT + " Local"
+                c.target, c.subtarget = rig, name
+                c.target_space = c.owner_space = "LOCAL"
+                n += 1
+        return n
     n = 0
     for name in DUAL_BONES:
         if name in weapon.pose.bones and name in rig.pose.bones:
@@ -337,8 +358,24 @@ def _root(context):
     return _ctx["root"](context)
 
 
+def _loose_weapon(context, wid):
+    """A weapon of this kind already in the scene that nothing holds (imported in the Weapons tab, with its skin and
+    sight): the one to use when none is selected, instead of importing a second, default one. With several, the one
+    whose sight matches the Weapons tab's."""
+    sc = context.scene
+    cands = [o for o in sc.objects
+             if o.get("ft_weapon") == wid and o.parent is None and o.type == "ARMATURE" and "weapon_root" in o.data.bones
+             and not any(c.name == CONSTRAINT for c in o.constraints)]
+    if not cands:
+        return []
+    want = getattr(sc, "ft_weapon_sight", "") if getattr(sc, "ft_weapon", "") == wid else ""
+    cands.sort(key=lambda o: (o.get("ft_weapon_sight", "") != want, o.name))
+    return [cands[0]]
+
+
 def held_weapon(context, body, wid):
-    """Top objects of the weapon to hold: already in the hand, else selected (Posing tab rules)."""
+    """Top objects of the weapon to hold: already in the hand, else selected (Posing tab rules), else one that is
+    already in the scene."""
     if body is not None:
         objs = posing.attached_weapons(body).get(wid)
         if objs:
@@ -346,7 +383,7 @@ def held_weapon(context, body, wid):
     for o in bpy.data.objects:                           # still linked to a first-person pose rig
         if o.get("ft_weapon") == wid and any(c.name == CONSTRAINT for c in o.constraints):
             return [o]
-    return poses_tab._selected_weapon(context, wid)
+    return poses_tab._selected_weapon(context, wid) or _loose_weapon(context, wid)
 
 
 def _skin_of(context, wid, objs):
@@ -435,8 +472,92 @@ def _arm_mask(objs, enable):
         mm.vertex_group = FP_GROUP
 
 
-def setup_camera(context, rig, fov_deg):
-    """Camera on the game's first-person camera bone (bone X forward, Z up), following it."""
+def is_ads(path):
+    """Is this the aiming animation (AdsPose, BaristaADSPose...)?"""
+    return "ads" in os.path.basename(path or "").lower()
+
+
+def game_view(wid, path, weapon):
+    """What the game does to the first-person view of this weapon and its sight: (field of view in degrees or None,
+    viewmodel location offset (x, y, z cm, view space), rotation offset (pitch, yaw, roll degrees), a short text).
+    While aiming the zoom field of view and the sight's zoom offsets apply."""
+    from . import weapons
+    v = weapons.view_data(wid)
+    ads = is_ads(path)
+    sight = weapons.sight_by_id(wid, weapon.get("ft_weapon_sight", "") if weapon is not None else "")
+    tag = next((t for t in (sight or {}).get("tags", []) if t.startswith(SIGHT_TAG)), "")
+    ov = (v.get("overrides") or {}).get(tag) or {}
+    fov = (v.get("zoom_fov") if ads else v.get("fov")) or v.get("fov") or v.get("zoom_fov")
+    zoom = ZOOM_FACTORS.get((sight or {}).get("zoom", ""), 1.0) if ads else 1.0
+    if fov and zoom != 1.0:
+        fov = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) / zoom))
+    zero = [0.0, 0.0, 0.0]
+    loc, rot = list(ov.get("loc", zero)), list(ov.get("rot", zero))
+    if ads:
+        loc = [a + b for a, b in zip(loc, ov.get("loc_zoom", zero))]
+        rot = [a + b for a, b in zip(rot, ov.get("rot_zoom", zero))]
+    bits = []
+    if fov:
+        bits.append(f"FOV {fov:.0f}")
+    if any(abs(a) > 1e-6 for a in loc):
+        bits.append("offset " + ", ".join(f"{a:g}" for a in loc) + " cm")
+    return fov, tuple(loc), tuple(rot), (f"{sight['name']}: " if sight and bits else "") + ", ".join(bits)
+
+
+# camera axes in the first-person camera bone's frame: right = -Y, up = +Z, back = -X
+_CAM_CORR = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+
+
+def _reticle_world(weapon, sight, k):
+    """World position of the sight's reticle socket (an optic's aiming point), or None (iron sights, scopes
+    without one)."""
+    from . import weapons
+    from .ue_assets import asset_name
+    if weapon is None or not sight:
+        return None
+    for part in sight.get("parts", []):
+        loc = weapons.reticle_of(part.get("mesh", ""))
+        if not loc:
+            continue
+        name = asset_name(part["mesh"]).split(".")[0]
+        for o in weapon.children_recursive:
+            if o.type == "MESH" and o.name.split(".")[0] == name:
+                return o.matrix_world @ Vector((loc[0] * k, -loc[1] * k, loc[2] * k))     # the importer mirrors Y
+    return None
+
+
+def align_to_reticle(context, cam, weapon, sight, k):
+    """Move the camera sideways and up so the optic's reticle is on the centre of the view, which is what aiming
+    down a sight means. The game's own offsets (game_view) set how far back the sight is; this lines it up exactly.
+    Returns how far it moved in cm, or None when the sight has no reticle."""
+    p = _reticle_world(weapon, sight, k)
+    c = next((c for c in cam.constraints if c.name == CONSTRAINT), None) if cam is not None else None
+    if p is None or c is None:
+        return None
+    context.view_layer.update()
+    pc = cam.matrix_world.inverted() @ p                    # camera space: X right, Y up, -Z forward
+    delta = _CAM_CORR.to_3x3() @ Vector((pc.x, pc.y, 0.0))
+    c.inverse_matrix = Matrix.Translation(delta) @ c.inverse_matrix
+    context.view_layer.update()
+    return math.hypot(pc.x, pc.y) / (k or 1.0)
+
+
+def _view_matrix(loc, rot, k):
+    """Camera move that gives the viewmodel the game's offset: the viewmodel moves by `loc` (UE view space) and
+    turns by `rot`, so the camera does the opposite. In the camera bone's frame X is forward and Y is minus right
+    (the importer mirrors Y), hence the signs."""
+    x, y, z = loc
+    p, yw, r = (math.radians(a) / 2 for a in rot)
+    sp, cp, sy, cy, sr, cr = math.sin(p), math.cos(p), math.sin(yw), math.cos(yw), math.sin(r), math.cos(r)
+    qx, qy, qz, qw = (cr * sp * sy - sr * cp * cy, -cr * sp * cy - sr * cp * sy,
+                      cr * cp * sy - sr * sp * cy, cr * cp * cy + sr * sp * sy)       # UE rotator -> quaternion
+    q = Quaternion((qw, -qx, qy, -qz))                                                  # mirrored Y: axes x, z flip
+    return q.inverted().to_matrix().to_4x4() @ Matrix.Translation(Vector((-x, y, -z)) * k)
+
+
+def setup_camera(context, rig, fov_deg, view=None):
+    """Camera on the game's first-person camera bone (bone X forward, Z up), following it. view: (location offset,
+    rotation offset) of the viewmodel from game_view, done by moving the camera the opposite way."""
     bone = "camera" if "camera" in rig.pose.bones else "camera_root"
     if bone not in rig.pose.bones:
         return None
@@ -455,14 +576,14 @@ def setup_camera(context, rig, fov_deg):
     cam.data.clip_end = 20000.0 * k
     context.view_layer.update()
     bw = rig.matrix_world @ rig.pose.bones[bone].matrix
-    # camera axes in the bone's frame: right = -Y, up = +Z, back = -X
-    corr = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
     loc, rot, _s = bw.decompose()
-    cam.matrix_world = Matrix.LocRotScale(loc, rot, None) @ corr
+    cam.matrix_world = Matrix.LocRotScale(loc, rot, None) @ _CAM_CORR
     c = cam.constraints.new("CHILD_OF")
     c.name = CONSTRAINT
     c.target, c.subtarget = rig, bone
     c.inverse_matrix = bw.inverted()
+    if view is not None and any(abs(a) > 1e-6 for a in tuple(view[0]) + tuple(view[1])):
+        c.inverse_matrix = _view_matrix(view[0], view[1], k) @ bw.inverted()
     context.scene.camera = cam
     return cam
 
@@ -571,14 +692,27 @@ class FT_OT_fp_setup(bpy.types.Operator):
         act = rig.animation_data.action if rig.animation_data else None
         if act is not None and act.frame_range[1] - act.frame_range[0] > 2:
             sc.frame_set(int(min(max(frame, act.frame_range[0]), act.frame_range[1])))
-        cam = setup_camera(context, rig, sc.ft_fp_fov)
+        view, view_note = None, ""
+        if sc.ft_fp_game_view:                     # the weapon's own field of view and the sight's alignment
+            fov, loc, rot, view_note = game_view(wid, path, weapon)
+            if fov:
+                sc.ft_fp_fov = max(5, min(130, int(round(fov))))
+            view = (loc, rot)
+        cam = setup_camera(context, rig, sc.ft_fp_fov, view)
+        if sc.ft_fp_game_view and cam is not None and is_ads(path) and weapon is not None:
+            from . import weapons
+            moved = align_to_reticle(context, cam, weapon, weapons.sight_by_id(wid, weapon.get("ft_weapon_sight", "")),
+                                     rig.get("finals_pose_scale", 1.0))
+            if moved is not None:
+                view_note += f", reticle centred ({moved:.1f} cm)"
         _arm_mask(character_meshes(body), sc.ft_fp_arms_only)
         if cam is not None and context.area and context.area.type == "VIEW_3D":
             context.area.spaces.active.region_3d.view_perspective = "CAMERA"
         if log.lines:
             importer.write_log(log)
         clear_cache()
-        self.report({"INFO"}, f"First person: {_anim_name(context, path)} ({n} bones posed)")
+        self.report({"INFO"}, f"First person: {_anim_name(context, path)} ({n} bones posed)"
+                    + (f" | {view_note}" if view_note else ""))
         return {"FINISHED"}
 
 
@@ -625,7 +759,7 @@ class FT_OT_fp_clear(bpy.types.Operator):
                 w.constraints.remove(c)
             link_weapon_bones(None, w, False)
             for pb in w.pose.bones:
-                if pb.name in DUAL_BONES:
+                if pb.name in DUAL_BONES or pb.name in MOVING_BONES:
                     pb.matrix_basis = Matrix.Identity(4)
         return {"FINISHED"}
 
@@ -660,6 +794,7 @@ def draw(layout, context):
     row = layout.row(align=True)
     row.prop(sc, "ft_fp_fov")
     row.prop(sc, "ft_fp_arms_only", toggle=True)
+    layout.prop(sc, "ft_fp_game_view", text="Game view (field of view, sight alignment)")
     row = layout.row(align=True)
     row.scale_y = 1.3
     row.operator(FT_OT_fp_setup.bl_idname, icon="VIEW_CAMERA")
@@ -685,14 +820,19 @@ def register(root_getter, report):
         name="View", items=_fp_items,
         description="The weapon's first-person animation (hold, aim, crouch, sprint, inspect); skins with "
                     "their own set list theirs first. Check = exported")
-    bpy.types.Scene.ft_fp_fov = IntProperty(name="FOV", default=80, min=40, max=130, update=_fp_fov_update,
+    bpy.types.Scene.ft_fp_fov = IntProperty(name="FOV", default=80, min=5, max=130, update=_fp_fov_update,
                                             description="Horizontal field of view, like the game's FOV setting")
+    bpy.types.Scene.ft_fp_game_view = BoolProperty(
+        name="Game view", default=True,
+        description="Set Up First Person uses the weapon's own viewmodel field of view (narrower when aiming) and "
+                    "the game's alignment offsets for the sight on the weapon, so aiming looks like in the game. "
+                    "Off: your FOV and the animation as it is")
     bpy.types.Scene.ft_fp_arms_only = BoolProperty(name="Arms only", default=True, update=_fp_mask_update,
                                                    description="Hide everything but the arms, hands, gloves and sleeves")
 
 
 def unregister():
-    for prop in ("ft_fp_arms_only", "ft_fp_fov", "ft_fp_anim", "ft_pose_mode"):
+    for prop in ("ft_fp_arms_only", "ft_fp_game_view", "ft_fp_fov", "ft_fp_anim", "ft_pose_mode"):
         delattr(bpy.types.Scene, prop)
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)

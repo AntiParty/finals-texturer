@@ -81,6 +81,8 @@ void Extract(string matPath)
     {
         res = (src.LoadedMaterialResources ?? new()).Where(r => r.LoadedShaderMap?.ShaderPlatform == EShaderPlatform.SP_PCD3D_SM5).ToList();
         if (res.Count > 0) break;
+        var platforms = string.Join(", ", (src.LoadedMaterialResources ?? new()).Select(r => r.LoadedShaderMap?.ShaderPlatform.ToString() ?? "no map"));
+        Console.WriteLine($"  {src.Name}: resources [{platforms}]");
         var parent = (src as UMaterialInstance)?.Parent?.Load<UMaterialInterface>();
         if (parent == null) { Console.WriteLine($"{mat.Name}: no SM5 shader map in its chain"); return; }
         src = parent;

@@ -96,9 +96,14 @@ GLITTER = "GLITTER"          # M_Skin_Glitter (glossy black, glitter at the edge
 WEAPON = "WEAPON"            # M_Weapon_Base_5Layers (weapon skins, layers + graphic)
 WEAPON_PRESET = "WEAPON_PRESET"  # M_WeaponPreset_CR+NOM (weapon skins with their own model)
 WEAPON_TEXT = "WEAPON_TEXT"  # M_WeaponText (logo / lettering decals on weapons)
+WEAPON_SCREEN = "WEAPON_SCREEN"  # M_WeaponScreen_Healing (H+ Infuser, Healing Beam symbol)
+MULTI_SCREEN = "MULTI_SCREEN"    # M_MultiDeviceScreen_01 (Multi-Device icon)
+LENS_GLASS = "LENS_GLASS"        # M_LensGlass_Translucent (sight windows)
 WEAPON_FRESNEL = "WEAPON_FRESNEL"  # M_LegendaryWeaponFresnel (Platinum rank, legendary fresnel skins)
 WEAPON_CRYSTAL = "WEAPON_CRYSTAL"  # M_Diamond_Weapon (Diamond / Ruby / Emerald ranks, crystal skins)
-WEAPON_FX = "WEAPON_FX"      # other weapon effect masters (diamond, fresnel, progression…), approximate
+WEAPON_LAVALAMP = "WEAPON_LAVALAMP"  # M_LegendaryWeapon_LavaLamp (Glo-Wave: the glowing lava lamp tubes)
+WEAPON_PROGRESSION = "WEAPON_PROGRESSION"  # M_WeaponProgression (SkyVoid swirl skins)
+WEAPON_FX = "WEAPON_FX"      # other weapon effect masters (diamond, fresnel, glitch…), approximate
 OBJ_CANISTER = "OBJ_CANISTER"  # M_ATK_Canister_01 (arena barrels / canisters)
 OBJ_CASHOUT = "OBJ_CASHOUT"    # M_Cashout_CashBox_01, M_Cashout_TransferPoint_01 (cashbox, station, vault)
 OBJ_PROGRESS = "OBJ_PROGRESS"  # M_CashBoxEmissiveProgress, M_VaultEmissiveProgress (light strips)
@@ -142,9 +147,14 @@ _KNOWN = [
     ("m_teeth", TEETH, "M_Teeth"),
     ("m_legendaryweaponfresnel", WEAPON_FRESNEL, "M_LegendaryWeaponFresnel"),
     ("m_diamond_weapon", WEAPON_CRYSTAL, "M_Diamond_Weapon"),
+    ("m_weaponprogression", WEAPON_PROGRESSION, "M_WeaponProgression"),
+    ("m_legendaryweapon_lavalamp", WEAPON_LAVALAMP, "M_LegendaryWeapon_LavaLamp"),
     ("m_weapon_base", WEAPON, "M_Weapon_Base_5Layers"),
     ("m_weaponpreset", WEAPON_PRESET, "M_WeaponPreset_CR+NOM"),
     ("m_weapontext", WEAPON_TEXT, "M_WeaponText"),
+    ("m_weaponscreen_healing", WEAPON_SCREEN, "M_WeaponScreen_Healing"),
+    ("m_multidevicescreen", MULTI_SCREEN, "M_MultiDeviceScreen_01"),
+    ("m_lensglass", LENS_GLASS, "M_LensGlass_Translucent"),
     ("mi_weapon_base", WEAPON, "M_Weapon_Base_5Layers"),
     ("m_hair_metahuman", HAIR, "M_Hair_Metahuman_01"),
     ("m_characternails", NAILS, "M_CharacterNails_Base"),

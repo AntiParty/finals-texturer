@@ -16,13 +16,15 @@ import threading
 import time
 
 import bpy
-from bpy.props import StringProperty
+from bpy.props import BoolProperty, StringProperty
 
 EXE = os.path.join(os.path.dirname(__file__), "bin", "exporter", "ft_exporter.exe")
 
 _check = {"time": 0.0, "value": None}
 _job = {"proc": None, "queue": None, "lines": [], "done": 0, "total": 0, "text": "", "cancel": False,
-        "result": None}
+        "result": None, "parts": 0, "parts_done": 0}
+# Windows refuses commands over 32767 characters, so long path lists run as several exports
+MAX_COMMAND = 30000
 
 
 def bundled():
@@ -97,10 +99,80 @@ def top_level(root, folder):
     return rel_path(root, folder).rstrip("/") + "/*"
 
 
-def _reader(proc, q):
-    for line in proc.stdout:
-        q.put(line)
+def batches(base, paths):
+    """paths in order, split so that base + each batch is a command Windows accepts."""
+    out, room = [], 0
+    for p in paths:
+        size = len(subprocess.list2cmdline([p])) + 1
+        if not out or size > room:
+            out.append([])
+            room = MAX_COMMAND - len(subprocess.list2cmdline(base))
+        out[-1].append(p)
+        room -= size
+    return out
+
+
+def _spawn(command):
+    return subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            encoding="utf-8", errors="replace",
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def _reader(proc, base, rest, q):
+    """Pass on the exporter's output, starting the next batch when one ends. None = all over."""
+    while True:
+        for line in proc.stdout:
+            q.put(line)
+        proc.wait()
+        if not rest or _job["cancel"]:
+            break
+        try:
+            proc = _spawn(base + rest.pop(0))
+        except OSError as e:
+            q.put(json.dumps({"event": "error", "message": f"The exporter couldn't start ({e})"}))
+            break
+        _job["proc"] = proc
     q.put(None)
+
+
+def start(root, paths, what, only=False):
+    """Start exporting in the background; returns the queue of output lines (None ends it)."""
+    base = [EXE, "export", "--out", root] + (["--only"] if only else [])
+    parts = batches(base, paths)
+    proc = _spawn(base + parts[0])
+    q = queue.Queue()
+    _job.update(proc=proc, queue=q, lines=[f"Export now: {what or ', '.join(paths)}"], done=0, total=0,
+                text="Opening the game files…", cancel=False, result=None, parts=len(parts), parts_done=0)
+    threading.Thread(target=_reader, args=(proc, base, parts[1:], q), daemon=True).start()
+    return q
+
+
+def handle(line):
+    """Take in one line of the exporter's output."""
+    if not line.startswith("{"):
+        if line:
+            _job["lines"].append(line)
+        return
+    try:
+        ev = json.loads(line)
+    except ValueError:
+        return
+    kind = ev.get("event")
+    part = f"Part {_job['parts_done'] + 1}/{_job['parts']}: " if _job["parts"] > 1 else ""
+    if kind == "scan":
+        _job["text"] = f"{part}Finding files… {ev.get('done', 0)}"
+    elif kind == "progress":
+        _job["done"], _job["total"] = ev.get("done", 0), ev.get("total", 0)
+        _job["text"] = (f"{part}Exporting {_job['done']}/{_job['total']}: "
+                        f"{os.path.splitext(os.path.basename(ev.get('path', '')))[0]}")
+    elif kind == "status":
+        _job["text"] = part + ev.get("message", "")
+    elif kind in ("warning", "error"):
+        _job["lines"].append(f"{'WARNING' if kind == 'warning' else 'ERROR'}: {ev.get('message', '')}")
+    elif kind == "done":
+        total = _job["result"] or {}
+        _job["result"] = {k: total.get(k, 0) + ev.get(k, 0) for k in ("written", "skipped", "failed")}
+        _job["parts_done"] += 1
 
 
 class FT_OT_export_game(bpy.types.Operator):
@@ -111,6 +183,7 @@ class FT_OT_export_game(bpy.types.Operator):
 
     paths: StringProperty(options={"SKIP_SAVE"})       # one game path per line
     what: StringProperty(options={"SKIP_SAVE"})
+    only: BoolProperty(options={"SKIP_SAVE"})          # just these files: no siblings or references
 
     _timer = None
 
@@ -132,18 +205,11 @@ class FT_OT_export_game(bpy.types.Operator):
         if not root or not os.path.isdir(root):
             self.report({"ERROR"}, "Set the Exports folder first")
             return {"CANCELLED"}
-        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         try:
-            proc = subprocess.Popen([EXE, "export", "--out", root] + paths, stdout=subprocess.PIPE,
-                                    stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
-                                    creationflags=flags)
+            start(root, paths, self.what, self.only)
         except OSError as e:
             self.report({"ERROR"}, f"The exporter couldn't start ({e})")
             return {"CANCELLED"}
-        q = queue.Queue()
-        threading.Thread(target=_reader, args=(proc, q), daemon=True).start()
-        _job.update(proc=proc, queue=q, lines=[f"Export now: {self.what or ', '.join(paths)}"], done=0, total=0,
-                    text="Opening the game files…", cancel=False, result=None)
         self._timer = context.window_manager.event_timer_add(0.2, window=context.window)
         context.window_manager.modal_handler_add(self)
         return {"RUNNING_MODAL"}
@@ -161,7 +227,7 @@ class FT_OT_export_game(bpy.types.Operator):
             if line is None:
                 finished = True
                 break
-            self._handle(line.strip())
+            handle(line.strip())
         if _job["cancel"] and _job["proc"].poll() is None:
             _job["proc"].terminate()
         _redraw(context)
@@ -171,33 +237,10 @@ class FT_OT_export_game(bpy.types.Operator):
         context.window_manager.event_timer_remove(self._timer)
         return self._finish(context)
 
-    def _handle(self, line):
-        if not line.startswith("{"):
-            if line:
-                _job["lines"].append(line)
-            return
-        try:
-            ev = json.loads(line)
-        except ValueError:
-            return
-        kind = ev.get("event")
-        if kind == "scan":
-            _job["text"] = f"Finding files… {ev.get('done', 0)}"
-        elif kind == "progress":
-            _job["done"], _job["total"] = ev.get("done", 0), ev.get("total", 0)
-            _job["text"] = (f"Exporting {_job['done']}/{_job['total']}: "
-                            f"{os.path.splitext(os.path.basename(ev.get('path', '')))[0]}")
-        elif kind == "status":
-            _job["text"] = ev.get("message", "")
-        elif kind in ("warning", "error"):
-            _job["lines"].append(f"{'WARNING' if kind == 'warning' else 'ERROR'}: {ev.get('message', '')}")
-        elif kind == "done":
-            _job["result"] = ev
-
     def _finish(self, context):
         res, cancelled = _job["result"], _job["cancel"]
         lines = _job["lines"]
-        _job.update(proc=None, queue=None, cancel=False)
+        _job.update(proc=None, queue=None)
         if res:
             lines.append(f"Done: {res.get('written', 0)} file(s) written, {res.get('skipped', 0)} already there, "
                          f"{res.get('failed', 0)} failed.")
@@ -215,6 +258,10 @@ class FT_OT_export_game(bpy.types.Operator):
             self.report({"ERROR"}, f"Export failed: {err.split(': ', 1)[-1]} (see Show Log)")
             return {"CANCELLED"}
         msg = f"Exported {res.get('written', 0)} file(s)"
+        if _job["parts_done"] < _job["parts"]:
+            self.report({"ERROR"}, f"{msg}, then stopped after part {_job['parts_done']} of {_job['parts']} "
+                                   "(see Show Log)")
+            return {"CANCELLED"}
         if res.get("failed"):
             self.report({"WARNING"}, msg + f", {res['failed']} failed (see Show Log)")
         else:
@@ -287,6 +334,7 @@ def register():
 
 
 def unregister():
+    _job["cancel"] = True                    # so no further batch is started
     p = _job.get("proc")
     if p is not None and p.poll() is None:
         p.terminate()

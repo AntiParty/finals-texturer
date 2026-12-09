@@ -27,7 +27,7 @@ def _stub_bpy():
     bpy = types.ModuleType("bpy")
     props = types.ModuleType("bpy.props")
     for n in ("BoolProperty", "EnumProperty", "IntProperty", "StringProperty", "FloatProperty",
-              "PointerProperty", "CollectionProperty"):
+              "PointerProperty", "CollectionProperty", "FloatVectorProperty"):
         setattr(props, n, lambda *a, **k: None)
 
     class _Base:
@@ -62,6 +62,8 @@ def main():
         skins = weapons.skins(dump, w)
         if len(skins) <= 1 and not os.path.isdir(os.path.join(w["dir"], "Skins")):
             continue                           # QuickMelee, Unarmed: no visuals to import
+        if w["category"] == "Gadgets" and not weapons.has_model(dump, w["dir"]):
+            continue                           # Jump Pad, APS Turret...: the visual names no mesh
         weap.append({"id": w["id"], "name": w["name"], "folder": w["folder"], "category": w["category"],
                      "skins": [{"id": s["id"], "path": rel(s["path"]), "name": s["name"], "image": s["image"],
                                 "variant": s["variant"]} for s in skins]})

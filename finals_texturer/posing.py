@@ -22,6 +22,7 @@ How a pose is applied (rules checked 2026-11-16 on Face_01 Medium, rifle + sword
 """
 
 import os
+import re
 import struct
 import statistics
 
@@ -58,9 +59,9 @@ for _s in ("l", "r"):
 # Reading
 # ─────────────────────────────────────────────────────────────────────────────
 
-def read_psa(path):
-    """First frame of the first sequence: (names, parents, rest rotations, rest locations, key rotations,
-    key locations); rotations as mathutils Quaternions (w, x, y, z), raw file values."""
+def read_psa(path, frame=0):
+    """One frame (default the first) of the first sequence: (names, parents, rest rotations, rest locations,
+    key rotations, key locations); rotations as mathutils Quaternions (w, x, y, z), raw file values."""
     with open(path, "rb") as fh:
         data = fh.read()
     pos, chunks = 0, {}
@@ -82,10 +83,12 @@ def read_psa(path):
         parents.append(parent)
         rrot.append(Quaternion((w, x, y, z)))
         rloc.append(Vector((lx, ly, lz)))
-    first = 0
+    first, n_frames = 0, 1
     if "ANIMINFO" in chunks:
         p, size, _c = chunks["ANIMINFO"]
         first = struct.unpack_from("<i", data, p + 160)[0]
+        n_frames = max(1, struct.unpack_from("<i", data, p + 164)[0])
+    first += max(0, min(int(frame), n_frames - 1))           # clamp: a frame past the end is the last one
     p, size, count = chunks["ANIMKEYS"]
     krot, kloc = [], []
     for i in range(len(names)):
@@ -117,18 +120,34 @@ def _worlds(parents, rots, locs):
     return out
 
 
-def read_pose(path):
-    """{bone: (pose matrix, rest matrix)} in game cm, armature space (cached per file)."""
-    key = (path, os.path.getmtime(path))
+def frame_count(path):
+    """Number of frames in the first sequence of a .psa."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    pos = 0
+    while pos + 32 <= len(data):
+        cid = data[pos:pos + 20].split(b"\0", 1)[0].decode("latin-1")
+        _flags, size, count = struct.unpack_from("<3i", data, pos + 20)
+        pos += 32
+        if cid == "ANIMINFO":
+            return max(1, struct.unpack_from("<i", data, pos + 164)[0])
+        pos += size * count
+    return 1
+
+
+def read_pose(path, frame=0):
+    """{bone: (pose matrix, rest matrix)} in game cm, armature space (cached per file and frame)."""
+    key = (path, os.path.getmtime(path), int(frame))
     hit = _cache.get(key)
     if hit is not None:
         return hit
-    names, parents, rrot, rloc, krot, kloc = read_psa(path)
+    names, parents, rrot, rloc, krot, kloc = read_psa(path, frame)
     rrot = [Quaternion((q.w, q.x, -q.y, q.z)) for q in rrot]       # psa rest isn't mirrored like the psk
     rloc = [Vector((v.x, -v.y, v.z)) for v in rloc]
     pose, rest = _worlds(parents, krot, kloc), _worlds(parents, rrot, rloc)
     res = {n: (pose[i], rest[i]) for i, n in enumerate(names)}
-    _cache.clear()
+    if len(_cache) > 256:
+        _cache.clear()
     _cache[key] = res
     return res
 
@@ -310,13 +329,13 @@ def _apply_arp(rig, body, D):
                     _set_final(rig, ctl, m)
 
 
-def apply(body, pose_file, game_path="", weapon_id="", rig=None):
+def apply(body, pose_file, game_path="", weapon_id="", rig=None, frame=0):
     """Pose the body with a .psa (through its ARP controls when a rig drives it); game_path is
-    remembered on the body. Returns the pose data."""
+    remembered on the body. `frame` picks the frame of an animation (default the first). Returns the pose data."""
     from . import first_person, twist
     if first_person.is_posed(body):                 # its constraints would override this pose
         first_person.leave(body)
-    pose = read_pose(pose_file)
+    pose = read_pose(pose_file, frame)
     k = body_scale(body, pose)
     D = deltas(pose, k)
     rig = rig if rig is not None else driving_rig(body)
@@ -329,6 +348,38 @@ def apply(body, pose_file, game_path="", weapon_id="", rig=None):
     twist.add_forearm_twist(bpy.context, body)      # rolled wrists don't pinch (Simplify merged the game's)
     bpy.context.view_layer.update()
     return pose
+
+
+def bake(body, pose_file, start=1, step=1, rig=None):
+    """Keyframe a whole .psa animation onto the body (or its ARP rig), retargeted exactly like a pose: frame i of
+    the animation lands on scene frame start + i / step. Sets the scene's frame range to it. Returns the frame
+    count. Use it for hold loops, intros and fires of the abilities exported with finals_anim_export.
+
+    Every frame's pose is captured first with no animation attached, then the keys are written: once a key exists,
+    Blender re-applies the animation on each update and would overwrite the next frame's pose with the first."""
+    n = frame_count(pose_file)
+    rig = rig if rig is not None else driving_rig(body)
+    target = rig if rig is not None else body
+    if target.animation_data is not None:
+        target.animation_data.action = None
+    for pb in target.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    states = []
+    for i in range(0, n, max(1, int(step))):
+        apply(body, pose_file, game_path=pose_file, rig=rig, frame=i)
+        states.append({pb.name: (pb.location.copy(), pb.rotation_quaternion.copy(), pb.scale.copy())
+                       for pb in target.pose.bones})
+    for i, state in enumerate(states):
+        for pb in target.pose.bones:
+            pb.location, pb.rotation_quaternion, pb.scale = state[pb.name]
+            pb.keyframe_insert("location", frame=start + i)
+            pb.keyframe_insert("rotation_quaternion", frame=start + i)
+            pb.keyframe_insert("scale", frame=start + i)
+    sc = bpy.context.scene
+    sc.frame_start, sc.frame_end = start, start + len(states) - 1
+    sc.frame_set(start)
+    bpy.context.view_layer.update()
+    return len(states)
 
 
 def reset(body, rig=None):
@@ -378,12 +429,20 @@ LEFT_HAND = "hand_l"           # bone, which the game's poses put in the left ha
 SECOND_GUN_CONSTRAINT = "FT Left hand"
 
 
+def _is_magazine(name):
+    """A part named like a magazine (SM_..._Mag_A, ..._Mag_20_A, ..._MagCore_01, ...Magazine...)."""
+    return any(re.fullmatch(r"mag(azine|core|\d+)?", t) for t in re.split(r"[_.\s]+", name.lower()))
+
+
 def is_dual(obj):
     """Two guns: the second one's bones (weapon_slide2...) or, on skins like Akimbanana, a separate part
-    hung on weapon_mag."""
+    hung on weapon_mag. An ordinary magazine hangs on weapon_mag too, so a part that is a magazine doesn't count:
+    without this the AKM, ARN-220, FAMAS, ShAK-50 and Lewis Gun were taken for akimbo guns and their magazine was
+    moved like a second gun."""
     if obj.type != "ARMATURE" or obj.data.bones.get(SECOND_GUN) is None:
         return False
-    return any(obj.data.bones.get(b) for b in ("weapon_slide2", "weapon_trigger2")) or         any(c.parent_type == "BONE" and c.parent_bone == SECOND_GUN for c in obj.children)
+    return any(obj.data.bones.get(b) for b in ("weapon_slide2", "weapon_trigger2")) or         any(c.parent_type == "BONE" and c.parent_bone == SECOND_GUN and not _is_magazine(c.name)
+            for c in obj.children)
 
 
 def _free_second_gun(obj):

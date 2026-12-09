@@ -1,0 +1,8395 @@
+{
+"version": 2,
+"generated": 1795327749.6855495,
+"weapons": {
+"Firearms/AssaultRifles/AssaultRifle_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifle_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_AssaultRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifle_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_AssaultRifle_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifle_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_AssaultRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifle_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_AssaultRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifle_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_AssaultRifle_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/AssaultRifles/AssaultRifleHeavy_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleHeavy_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_AssaultRifleHeavy_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleHeavy_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_AssaultRifleHeavy_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleHeavy_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_AssaultRifleHeavy_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleHeavy_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_AssaultRifleHeavy_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleHeavy_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_AssaultRifleHeavy_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/AssaultRifles/AssaultRifleLight_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleLight_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_AssaultRifleLight_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleLight_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_AssaultRifleLight_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleLight_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_AssaultRifleLight_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleLight_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_AssaultRifleLight_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/AssaultRifleLight_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_AssaultRifleLight_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/AssaultRifles/Famas_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "HolographicSight_02",
+"name": "Magnifex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_HolographicSight_02/DA_Sight_HolographicSight_02_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.Holographic_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_LensGlass_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_Markings_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_07",
+"scale": 0.1,
+"opacity": 0.65,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_01",
+"name": "Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/Famas_01/Attachments/Sight_RedDot_01/DA_Sight_RedDot_01_AssaultRifle_Famas_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_01/SM_RedDotSight_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.05,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.5,
+"opacity": 0.5,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+}
+],
+"Firearms/AssaultRifles/ScarH_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_AssaultRifle_SCAR",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_AssaultRifle_SCAR",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_AssaultRifle_SCAR",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_AssaultRifle_SCAR",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_AssaultRifle_SCAR",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "HolographicSight_02",
+"name": "Magnifex",
+"da": "Discovery/Content/Discovery/Items/Firearms/AssaultRifles/ScarH_01/Attachments/Sight_HolographicSight_02/DA_Sight_HolographicSight_02_AssaultRifle_SCAR",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.Holographic_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_LensGlass_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_Markings_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_07",
+"scale": 0.1,
+"opacity": 0.65,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/BattleRifles/BattleRifle_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_BattleRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_BattleRifle_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_BattleRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_BattleRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_BattleRifle_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "HolographicSight_02",
+"name": "Magnifex",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_HolographicSight_02/DA_Sight_HolographicSight_02_BattleRifle_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.Holographic_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_LensGlass_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_Markings_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_07",
+"scale": 0.1,
+"opacity": 0.65,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_01",
+"name": "Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_01/Attachments/Sight_RedDot_01/DA_Sight_RedDot_01_BattleRifle_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_01/SM_RedDotSight_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.05,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.5,
+"opacity": 0.5,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+}
+],
+"Firearms/BattleRifles/BattleRifle_02": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_02/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_BattleRifle_02",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Battlesight_02",
+"name": "Iron Vantage",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_02/Attachments/Sight_Battlesight_02/DA_Sight_Battlesight_02_BattleRifle_02",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.BattleSight_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point5x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Battlesight_02/SM_Battlesight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.8,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Battlesight_02/SM_Battlesight_02_Glass_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.8,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_08",
+"scale": 0.1,
+"opacity": null,
+"circle": true,
+"dot": null,
+"color": [
+0.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "BattleSight_01",
+"name": "Scout",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifle_02/Attachments/Sight_BattleSight_01/DA_Sight_BattleSight_01_BattleRifle_02",
+"tags": [
+"Customization.Item.Attachment.Sight.BattleSight_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1Point5x",
+"parts": [],
+"reticle": {
+"texture": "T_Reticle_T_02",
+"scale": 0.166667,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/BattleRifles/BattleRifleLeverAction_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "IronSights_02",
+"name": "Ghost Ring",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_IronSights_02/DA_Sight_IronSights_02_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Base/SM_BattleRifleLeverAction_01_Sight_B.1",
+"socket": "weapon_ghostring",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight.DefaultMount"
+]
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Base/SM_BattleRifleLeverAction_01_SightMarkings_B.1",
+"socket": "weapon_ghostring",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "HolographicSight_02",
+"name": "Magnifex",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_HolographicSight_02/DA_Sight_HolographicSight_02_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.Holographic_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_LensGlass_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_Markings_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_07",
+"scale": 0.1,
+"opacity": 0.65,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_01",
+"name": "Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/BattleRifles/BattleRifleLeverAction_01/Attachments/Sight_RedDot_01/DA_Sight_RedDot_01_BattleRifleLeverAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.Scoped",
+"Online.Season.7"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_01/SM_RedDotSight_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.05,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.5,
+"opacity": 0.5,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+}
+],
+"Firearms/Bows/Crossbow_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Bows/Crossbow_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_Crossbow_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.10"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/Bows/Crossbow_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_Crossbow_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.10"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Bows/Crossbow_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_Crossbow_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.10"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/Bows/Crossbow_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_Crossbow_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.10"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/Bows/Crossbow_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_Crossbow_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.10"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/LMGs/LewisGun_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/LewisGun_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_LMG_LewisGun_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/LewisGun_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_LMG_LewisGun_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/LewisGun_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_LMG_LewisGun_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/LewisGun_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_LMG_LewisGun_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/LewisGun_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_LMG_LewisGun_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/LMGs/M60": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/M60/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_LMG",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/M60/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_LMG",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/M60/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_LMG",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/M60/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_LMG",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/LMGs/M60/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_LMG",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/Pistols/Beretta93R": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/Beretta93R/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_Pistol_Beretta93R",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/Beretta93R/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_Pistol_Beretta93R",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/Pistols/PistolSuppressed_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/PistolSuppressed_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_SilencedPistol",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/PistolSuppressed_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_SilencedPistol",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.175,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_03",
+"name": "QuickSpark",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/PistolSuppressed_01/Attachments/Sight_RedDot_03/DA_Sight_RedDot_03_SilencedPistol",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.RedDot_03",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 1.8,
+"Y": 0.0,
+"Z": 0.144
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": -0.1,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Glass_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.6,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/Pistols/Revolver_02": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/Revolver_02/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_Revolver",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/Revolver_02/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_Revolver",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.175,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_03",
+"name": "QuickSpark",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/Revolver_02/Attachments/Sight_RedDot_03/DA_Sight_RedDot_03_Revolver",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.RedDot_03",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 1.8,
+"Y": 0.0,
+"Z": 0.144
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Glass_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.6,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/Pistols/RevolverHeavy_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/RevolverHeavy_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_RevolverHeavy_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/RevolverHeavy_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_RevolverHeavy_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_03",
+"name": "QuickSpark",
+"da": "Discovery/Content/Discovery/Items/Firearms/Pistols/RevolverHeavy_01/Attachments/Sight_RedDot_03/DA_Sight_RedDot_03_RevolverHeavy_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.RedDot_03",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 1.8,
+"Y": 0.0,
+"Z": 0.144
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_Glass_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.6,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/Shotguns/Shotgun_03": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/Shotgun_03/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_Shotgun_03",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/Shotgun_03/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_Shotgun_03",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/Shotgun_03/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_Shotgun_03",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/Shotguns/ShotgunBreakAction_02": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunBreakAction_02/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_ShotgunBreakAction_02",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunBreakAction_02/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_ShotgunBreakAction_02",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+}
+],
+"Firearms/Shotguns/ShotgunPumpAction_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunPumpAction_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_ShotgunPumpAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunPumpAction_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_ShotgunPumpAction_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunPumpAction_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_ShotgunPumpAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.5"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunPumpAction_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_ShotgunPumpAction_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/Shotguns/ShotgunPumpAction_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_ShotgunPumpAction_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+],
+"Firearms/SMGs/MP5_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_SMG_MP5",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_SMG_MP5",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_SMG_MP5",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_SMG_MP5",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_SMG_MP5",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "HolographicSight_02",
+"name": "Magnifex",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_HolographicSight_02/DA_Sight_HolographicSight_02_SMG_MP5",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.Holographic_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_LensGlass_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_Markings_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Holo_07",
+"scale": 0.1,
+"opacity": 0.65,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_01",
+"name": "Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/MP5_01/Attachments/Sight_RedDot_01/DA_Sight_RedDot_01_SMG_MP5",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.5,
+"opacity": 0.5,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+}
+],
+"Firearms/SMGs/SMG_01": [
+{
+"id": "IronSights_01",
+"name": "Iron Sights",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_Mac11",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "",
+"scale": null,
+"opacity": null,
+"circle": false,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_Mac11",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.4"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_Mac11",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.6"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+}
+],
+"Firearms/SMGs/SMG_Medium_01": [
+{
+"id": "IronSights_01",
+"name": "Box Prism",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_Medium_01/Attachments/Sight_IronSights_01/DA_Sight_IronSights_01_SMG_Medium_01",
+"tags": [
+"Customization.Item.Attachment.Sight.IronSights_01",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "",
+"socket": "None",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": [
+"Customization.Sight"
+]
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.2,
+"opacity": 0.5,
+"circle": false,
+"dot": null,
+"color": [
+0.162,
+1.0,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_02",
+"name": "Adder Reflex",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_Medium_01/Attachments/Sight_ReflexSight_02/DA_Sight_ReflexSight_02_SMG_Medium_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_02",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.275,
+"opacity": 0.85,
+"circle": false,
+"dot": 1.25,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "RedDot_02",
+"name": "Compact Reflector",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_Medium_01/Attachments/Sight_RedDot_02/DA_Sight_RedDot_02_SMG_Medium_01",
+"tags": [
+"Customization.Item.Attachment.Sight.RedDot_02",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.NeedsRiser",
+"Customization.Sight.NeedsRiserLow",
+"Customization.Sight.Scoped",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_Mount_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 2.0,
+"Y": 0.0,
+"Z": 0.101
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [
+"Customization.Sight.OnRail"
+],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 0.0,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.1,
+"opacity": 0.85,
+"circle": true,
+"dot": null,
+"color": [
+1.0,
+0.0,
+0.0
+]
+}
+},
+{
+"id": "Holographic_01",
+"name": "Holographic",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_Medium_01/Attachments/Sight_Holographic_01/DA_Sight_Holographic_01_SMG_Medium_01",
+"tags": [
+"Customization.Item.Attachment.Sight.Holographic_01",
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1x",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1",
+"socket": "Attachment_Sight",
+"offset": {
+"X": 3.15,
+"Y": 0.0,
+"Z": -0.725
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Default_01_A",
+"scale": 0.25,
+"opacity": 0.5,
+"circle": true,
+"dot": 0.5,
+"color": [
+1.0,
+0.013,
+0.0
+]
+}
+},
+{
+"id": "ReflexSight_01",
+"name": "Looking Glass",
+"da": "Discovery/Content/Discovery/Items/Firearms/SMGs/SMG_Medium_01/Attachments/Sight_ReflexSight_01/DA_Sight_ReflexSight_01_SMG_Medium_01",
+"tags": [
+"Customization.Sight.NeedsMount",
+"Customization.Sight.Scoped",
+"Customization.Item.Attachment.Sight.ReflexSight_01",
+"Customization.Sight.NeedsRiser",
+"Online.Season.8"
+],
+"zoom": "Camera.Zoom.1Point25",
+"parts": [
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+},
+{
+"mesh": "/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_Lens_A.1",
+"socket": "attachment_sight",
+"offset": {
+"X": 3.5,
+"Y": 0.0,
+"Z": 0.0
+},
+"rotation": {
+"Pitch": 0.0,
+"Yaw": 0.0,
+"Roll": 0.0
+},
+"scale": {
+"X": 1.0,
+"Y": 1.0,
+"Z": 1.0
+},
+"req": [],
+"repl": []
+}
+],
+"reticle": {
+"texture": "T_Reticle_Reflex_01",
+"scale": 0.4,
+"opacity": 0.9,
+"circle": false,
+"dot": null,
+"color": [
+0.0,
+1.0,
+0.0
+]
+}
+}
+]
+},
+"view": {
+"Firearms/AssaultRifles/AssaultRifle_01": {
+"fov": 60.0,
+"zoom_fov": 42.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.15,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+-2.0,
+0.5,
+-1.25
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-18.0,
+0.0,
+0.25
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.175
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/AssaultRifles/AssaultRifleHeavy_01": {
+"fov": 68.0,
+"zoom_fov": 65.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+-1.5,
+2.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+-1.5,
+2.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+-1.5,
+2.0
+],
+"loc_zoom": [
+20.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+1.75
+],
+"loc_zoom": [
+20.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+2.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/AssaultRifles/AssaultRifleLight_01": {
+"fov": 67.0,
+"zoom_fov": 42.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+5.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+-0.7
+],
+"loc_zoom": [
+-3.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+18.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+23.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+13.5,
+0.0,
+-0.175
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/AssaultRifles/Famas_01": {
+"fov": 65.0,
+"zoom_fov": 75.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.BattleSight_01": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+5.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+17.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+2.0,
+-1.5
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+-2.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+25.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+17.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+17.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/AssaultRifles/ScarH_01": {
+"fov": 72.0,
+"zoom_fov": 50.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+11.0,
+0.0,
+0.325
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.IronSights_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+-2.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+-2.0,
+0.0
+],
+"loc_zoom": [
+-2.0,
+0.0,
+0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+-1.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+-1.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.175
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/BattleRifles/BattleRifle_01": {
+"fov": 65.0,
+"zoom_fov": 65.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.BattleSight_01": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+17.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+-0.5,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+5.0,
+-0.015,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+-0.5,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+13.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+-0.4,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+20.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.1
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+17.0,
+0.0,
+-0.1
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+-0.5,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/BattleRifles/BattleRifle_02": {
+"fov": 75.0,
+"zoom_fov": 13.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.5,
+0.5
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.IronSights_01": {
+"loc": [
+-3.0,
+0.0,
+1.5
+],
+"loc_zoom": [
+-7.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+1.5,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+1.0,
+0.75
+],
+"loc_zoom": [
+-5.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.BattleSight_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/BattleRifles/BattleRifleLeverAction_01": {
+"fov": 65.0,
+"zoom_fov": 47.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+2.0,
+1.5,
+-1.3
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+1.5,
+-0.5
+],
+"loc_zoom": [
+12.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+1.0,
+1.0,
+-1.7
+],
+"loc_zoom": [
+7.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+-5.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.BattleSight_01": {
+"loc": [
+0.0,
+1.0,
+-1.0
+],
+"loc_zoom": [
+-35.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.IronSights_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-5.0,
+0.0,
+-0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.175,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.IronSights_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-5.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+1.0,
+1.0,
+-1.7
+],
+"loc_zoom": [
+7.0,
+0.0,
+-0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Bows/Crossbow_01": {
+"fov": 67.5,
+"zoom_fov": 35.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.15,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.175
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.5,
+-1.25
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/LMGs/LewisGun_01": {
+"fov": 70.0,
+"zoom_fov": null,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+-0.5,
+-1.0
+],
+"loc_zoom": [
+5.0,
+0.0,
+0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-5.0,
+0.0,
+0.1
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/LMGs/M60": {
+"fov": 50.0,
+"zoom_fov": 60.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+-0.5
+],
+"loc_zoom": [
+12.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+3.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+20.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+17.5,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Pistols/Beretta93R": {
+"fov": 60.0,
+"zoom_fov": 60.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Pistols/PistolSuppressed_01": {
+"fov": null,
+"zoom_fov": 57.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-5.0,
+0.025,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.085,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_03": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-5.0,
+0.025,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.085,
+0.0
+]
+}
+}
+},
+"Firearms/Pistols/Revolver_02": {
+"fov": null,
+"zoom_fov": 50.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+-5.0,
+0.075,
+-0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.2,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_03": {
+"loc": [
+0.0,
+0.0,
+-1.0
+],
+"loc_zoom": [
+-10.0,
+0.075,
+-0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.2,
+0.0
+]
+}
+}
+},
+"Firearms/Pistols/RevolverHeavy_01": {
+"fov": 65.0,
+"zoom_fov": 65.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+5.0,
+0.0,
+-0.1
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+1.0,
+0.0,
+-3.0
+],
+"loc_zoom": [
+5.0,
+0.0,
+-0.225
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+0.0,
+-2.5
+],
+"loc_zoom": [
+5.0,
+0.0,
+-0.1
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_03": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+5.0,
+0.0,
+-0.3
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Shotguns/Shotgun_03": {
+"fov": 60.0,
+"zoom_fov": 50.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.5
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.4,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.35
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Shotguns/ShotgunBreakAction_02": {
+"fov": 57.0,
+"zoom_fov": null,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+17.5,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/Shotguns/ShotgunPumpAction_01": {
+"fov": 64.0,
+"zoom_fov": 35.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-2.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-7.0,
+0.0,
+0.175
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+-15.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+7.5,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+2.5,
+0.0,
+0.15
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/SMGs/MP5_01": {
+"fov": 70.0,
+"zoom_fov": 55.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.IronSights_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.9
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-2.5,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+3.5,
+0.0,
+0.9
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.85
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+2.0,
+-1.5
+],
+"loc_zoom": [
+5.0,
+0.0,
+0.85
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+1.5,
+-0.75
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.82
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+0.0,
+1.5,
+-0.75
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.9
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+2.0,
+-1.5
+],
+"loc_zoom": [
+15.0,
+0.0,
+0.8
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/SMGs/SMG_01": {
+"fov": 65.0,
+"zoom_fov": 60.0,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+-0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+20.0,
+0.0,
+-0.2
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+-0.35,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+10.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Firearms/SMGs/SMG_Medium_01": {
+"fov": 67.0,
+"zoom_fov": null,
+"overrides": {
+"Customization.Item.Attachment.Sight.RedDot_02": {
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_02": {
+"loc": [
+1.5,
+2.0,
+-1.3
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_01": {
+"loc": [
+2.0,
+1.5,
+-2.3
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+-1.0,
+-1.5
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.Holographic_02": {
+"loc": [
+0.0,
+1.0,
+-1.5
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+-1.0,
+-1.5
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+},
+"Customization.Item.Attachment.Sight.ReflexSight_01": {
+"loc": [
+0.0,
+0.0,
+-1.5
+],
+"loc_zoom": [
+0.0,
+0.0,
+0.0
+],
+"rot": [
+0.0,
+0.0,
+0.0
+],
+"rot_zoom": [
+0.0,
+0.0,
+0.0
+]
+}
+}
+},
+"Gadgets/ReverseGravityZone": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeFlash_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeFrag_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeGas_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/LinkedPortals": {
+"fov": 65.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeEMP_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeGoo_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Firearms/SMGs/SMG_Friendly_01": {
+"fov": 70.0,
+"zoom_fov": 45.0,
+"overrides": {}
+},
+"Gadgets/ProximitySensor_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeIncendiary_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeSmoke_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/GrenadeSonar_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/Thermite": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/RifleDart_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+},
+"Gadgets/VanishBomb_01": {
+"fov": 60.0,
+"zoom_fov": null,
+"overrides": {}
+}
+},
+"reticles": {
+"/Game/Discovery/Items/Firearms/Shared/Sights/Battlesight_02/SM_Battlesight_02_A.1": [
+-5.1715,
+0.0,
+2.4736
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_01/SM_Sight_Holographic_01_A.1": [
+-0.9153,
+-0.0,
+4.6
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/Holographic_02/SM_Holographic_02_A.1": [
+0.0,
+-0.0,
+2.6747
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_01/SM_RedDotSight_01_A.1": [
+-3.8574,
+-0.0,
+2.1699
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_02/SM_RedDotSight_02_A.1": [
+1.4817,
+-0.0,
+1.6681
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/RedDotSight_03/SM_RedDotSight_03_A.1": [
+1.4817,
+-0.0,
+1.3373
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_01/SM_ReflexSight_01_A.1": [
+3.9049,
+0.0,
+2.3377
+],
+"/Game/Discovery/Items/Firearms/Shared/Sights/ReflexSight_02/SM_ReflexSight_02_A.1": [
+3.9049,
+0.0,
+3.2112
+]
+}
+}

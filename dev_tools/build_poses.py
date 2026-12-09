@@ -139,6 +139,12 @@ def main(dump, mvp_list, arch_dump, check=False):
                     default = game_path(ref(pr.get("ItemAnimationBundle")))
                 if ref(pr.get("ArchetypeAnimationBundle")) and not arch:
                     arch = game_path(ref(pr.get("ArchetypeAnimationBundle")))
+        if not default and w["category"] == "Gadgets" and os.path.isdir(wdir):
+            # Healing Beam, H+ Infuser, Mimic Device: no data asset names their bundle, so take the
+            # folder's own when there is exactly one
+            own = [f for f in os.listdir(wdir) if f.startswith("DA_AnimBundle") and f.endswith(".json")]
+            if len(own) == 1:
+                default = ITEMS + wid + "/" + own[0][:-len(".json")]
         for s_ in w["skins"]:
             if not s_["path"]:
                 continue

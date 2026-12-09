@@ -16,8 +16,8 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import (browse, character, clothing_tab, exporter, first_person, importer, library_ui, objects_tab,
-               poses_tab, rigging, search, ui, updater, weapons)
+from . import (browse, character, clothing_tab, emotes_tab, exporter, first_person, importer, library_ui, lobby_tab, objects_tab,
+               outfits, poses_tab, rigging, search, studio, teams, ui, updater, weapons)
 from .ue_assets import AssetFinder, Log
 
 ADDON_ID = __package__ or __name__
@@ -158,8 +158,11 @@ class FT_OT_rescan(bpy.types.Operator):
         AssetFinder.clear_cache()
         character.clear_cache()
         weapons.clear_cache()
+        teams.clear_cache()
         objects_tab.clear_cache()
         poses_tab.clear_cache()
+        emotes_tab.clear_cache()
+        lobby_tab.clear_cache()
         first_person.clear_cache()
         clothing_tab.clear_cache()
         exporter.clear_cache()
@@ -216,10 +219,16 @@ class FT_PT_panel(bpy.types.Panel):
             lay.label(text="Set the Exports folder above first", icon="INFO")
         elif tab == "CHARACTER":
             character.draw(lay, context)
+        elif tab == "STUDIO":
+            studio.draw(lay, context)           # works on whatever is in the scene
         elif tab == "WEAPONS":
             weapons.draw(lay, context)
         elif tab == "OBJECTS":
             objects_tab.draw(lay, context)
+        elif tab == "EMOTES":
+            emotes_tab.draw(lay, context)
+        elif tab == "LOBBY":
+            lobby_tab.draw(lay, context)
         elif tab == "POSES":
             lay.row().prop(context.scene, "ft_pose_mode", expand=True)
             if context.scene.ft_pose_mode == "FIRST_PERSON":
@@ -248,12 +257,17 @@ def register():
     updater.register(lambda: getattr(_prefs(None), "check_updates", True))
     library_ui.register(_root, ADDON_ID, _report)
     clothing_tab.register(_root, _report)
+    outfits.register(_root, _report)
     character.register(_root, _report)
     weapons.register(_root, _report)
+    teams.register()
     objects_tab.register(_root, _report)
     poses_tab.register(_root, _report)
+    emotes_tab.register(_root, _report)
+    lobby_tab.register(_root, _report)
     first_person.register(_root, _report)
     rigging.register()
+    studio.register()
     bpy.types.WindowManager.ft_tab = EnumProperty(
         name="Tab",
         items=(("CHARACTER", "Character", "Body, face and body type", "USER", 0),
@@ -263,7 +277,12 @@ def register():
                 "ARMATURE_DATA", 2),
                ("POSES", "Posing", "Pose a character with the game's weapon stances and MVP poses, weapon in hand",
                 "POSE_HLT", 5),
-               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4)))
+               ("EMOTES", "Emotes", "Play the game's emotes on a character, by their in-game name, with their props",
+                "ANIM", 7),
+               ("LOBBY", "Lobby", "The game's home-screen stage with its camera and lights, for your own character",
+                "WORLD", 8),
+               ("OBJECTS", "Objects", "Cashout objectives, death statues, arena carryables, gameplay objects", "PACKAGE", 4),
+               ("STUDIO", "Studio", "Pose, light and render a thumbnail or a transparent PNG of what you imported", "CAMERA_DATA", 6)))
     bpy.types.Scene.ft_number = IntProperty(
         name="Number decals", min=0, max=99, default=8, update=_set_numbers,
         description="Number shown by number decals (jersey numbers etc.). The game sets it per "
@@ -272,12 +291,17 @@ def register():
 
 
 def unregister():
+    outfits.unregister()
+    studio.unregister()
     clothing_tab.unregister()
     library_ui.unregister()
     rigging.unregister()
     character.unregister()
+    teams.unregister()
     weapons.unregister()
     objects_tab.unregister()
+    lobby_tab.unregister()
+    emotes_tab.unregister()
     poses_tab.unregister()
     first_person.unregister()
     del bpy.types.WindowManager.ft_tab

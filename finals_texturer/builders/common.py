@@ -378,7 +378,7 @@ def _out(node, name="Color", fallback=None):
 
 
 _SUFFIX_ROLES = [
-    (("_basecolor", "_color", "_c", "_ca", "_d", "_diffuse", "_albedo"), "color"),
+    (("_basecolor", "_color", "_c", "_ca", "_cr", "_d", "_diffuse", "_albedo"), "color"),   # _CR: colour + roughness
     (("_normal", "_normals", "_n"), "normal"),
     (("_nom", "_nxm", "_nem", "_nam", "_nx", "_noh"), "packed_normal"),
     (("_m", "_mask"), "mask"),
@@ -412,7 +412,10 @@ def build_generic(ctx):
     p, nb = ctx.p, ctx.nb
     bsdf = ctx.bsdf()
     roles = {}
-    for pname, path in p.textures.items():
+    # main textures before the second layer / detail / overlay ones (M_RoofTile: CR before Blend_CR)
+    secondary = ("blend", "detail", "overlay", "layer2", "second")
+    ordered = sorted(p.textures.items(), key=lambda kv: kv[0].lower().startswith(secondary))
+    for pname, path in ordered:
         role = _role(asset_name(path)) or _role("_" + pname)
         if role and role not in roles and asset_name(path).lower() not in defaults.NULL_TEXTURES:
             roles[role] = (pname, path)
@@ -432,6 +435,10 @@ def build_generic(ctx):
                 else:
                     nb.feed(bsdf.inputs["Alpha"], t.outputs["Alpha"])
     nb.feed(bsdf.inputs["Base Color"], color)
+    if "color" in roles and asset_name(roles["color"][1]).lower().endswith("_cr") and "Roughness" not in p.scalars:
+        t = ctx.tex(roles["color"][1], data=False, label=roles["color"][0])
+        if t is not None:                                    # THE FINALS' _CR keeps roughness in alpha
+            nb.feed(bsdf.inputs["Roughness"], t.outputs["Alpha"])
     if "normal" in roles:
         t = ctx.tex(roles["normal"][1], data=True, label=roles["normal"][0])
         if t is not None:

@@ -9,7 +9,7 @@ import zlib
 import bpy
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 
-from . import cosmetics, defaults, importer, library, library_ui, search, ui
+from . import cosmetics, defaults, importer, library, library_ui, search, teams, ui
 from .ue_assets import AssetFinder, Log, asset_name, find_skins, read_skin, resolve_material
 
 CHARS_REL = os.path.join("Discovery", "Content", "Discovery", "Characters")
@@ -357,6 +357,8 @@ def _find(context, query):
 
 def _image(context, ident):
     """(local PNG, game path) of a search result's store image (browse.py)."""
+    if ident.startswith("extra:"):
+        return teams.extra_image(context, ident)
     lib = library_ui._get_lib(context)
     try:
         e = lib["entries"][int(ident.split(":", 1)[1])] if lib else None
@@ -372,6 +374,10 @@ def _image(context, ident):
 
 def _pick(context, ident):
     sc = context.scene
+    if ident.startswith("extra:"):
+        teams.pick_extra(context, ident)
+        return
+    sc.ft_team_extra = ""
     kind, idx = ident.split(":", 1)
     lib = library_ui._get_lib(context)
     if not lib:
@@ -673,6 +679,7 @@ def draw(layout, context):
     lib = library_ui._get_lib(context)
     if lib:
         search.draw(layout, context, "cloth", "Search by in-game or file name")
+        teams.draw(layout, context, "cloth")
     else:
         row = layout.row(align=True)
         row.label(text="Search needs the name library", icon="INFO")
@@ -710,6 +717,8 @@ def draw(layout, context):
     op = row.operator(ui.FT_OT_show_image.bl_idname, text="", icon="IMAGE_DATA")
     op.path = img
     _draw_worn(layout, context)
+    from . import outfits                      # imported here: outfits.py uses this module's helpers
+    outfits.draw(layout, context)
     ui.draw_options(layout, context, "CLOTHING", lambda c: _draw_options(c, context))
 
 

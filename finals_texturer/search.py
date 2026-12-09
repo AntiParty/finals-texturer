@@ -31,8 +31,11 @@ class FT_UL_search(bpy.types.UIList):
 
 def run(context, tab):
     sc = context.scene
+    from . import teams
+    teams.on_query(context, tab)                      # typing leaves the Team filter
     res = getattr(sc, f"ft_{tab}_results")
-    res.clear()
+    if not teams._busy["on"]:
+        res.clear()
     query = getattr(sc, f"ft_{tab}_query").strip()
     if query and tab in _tabs:
         for ident, name, detail, ready, icon in _tabs[tab]["find"](context, query):
@@ -106,7 +109,8 @@ def draw(layout, context, tab, hint, rows=5):
     row = layout.row(align=True)
     ui.draw_search(row, sc, f"ft_{tab}_query", hint)
     browse.draw_button(row, tab)
-    if not getattr(sc, f"ft_{tab}_query").strip():
+    from . import teams
+    if not getattr(sc, f"ft_{tab}_query").strip() and not teams.team_active(context, tab):
         return
     res = getattr(sc, f"ft_{tab}_results")
     if not len(res):
