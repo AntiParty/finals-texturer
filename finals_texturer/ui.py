@@ -263,8 +263,9 @@ class FT_OT_check_setup(bpy.types.Operator):
         return {"FINISHED"}
 
     def invoke(self, context, event):
-        from . import exporter
+        from . import _prefs, exporter, firstrun
         exporter.check(refresh=True)
+        firstrun.fill_export_folder(_prefs(context))
         return context.window_manager.invoke_popup(self, width=520)
 
     def draw(self, context):

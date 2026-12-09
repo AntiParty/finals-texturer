@@ -298,7 +298,7 @@ def _redraw(context):
                 area.tag_redraw()
 
 
-def draw(layout, paths, what=""):
+def draw(layout, paths, what="", label="Export Now"):
     """Export Now button (or the running export's progress) for these game paths. Returns True if
     something was drawn."""
     if running():
@@ -319,7 +319,7 @@ def draw(layout, paths, what=""):
         for p in st.get("problems", [])[:2]:
             col.label(text=f"   {p}")
         return True
-    op = layout.operator(FT_OT_export_game.bl_idname, text="Export Now", icon="IMPORT")
+    op = layout.operator(FT_OT_export_game.bl_idname, text=label, icon="IMPORT")
     op.paths = "\n".join(paths)
     op.what = what
     return True

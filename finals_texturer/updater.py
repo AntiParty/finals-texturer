@@ -18,7 +18,7 @@ import urllib.request
 
 import bpy
 
-REPO = "JeremyHedgehog/finals-texturer"
+REPO = "AntiParty/finals-texturer"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 PAGE = f"https://github.com/{REPO}/releases"
 AGENT = "finals-texturer-update-check"

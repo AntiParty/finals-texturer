@@ -278,8 +278,8 @@ def cm_per_unit(obj):
 
 
 def import_psk(filepath, log):
-    missing = ("The PSK importer (io_scene_psk_psa) isn't available. Make sure it's installed "
-               "and enabled. If you just removed or updated a copy of it, restart Blender.")
+    missing = ("The PSK mesh importer isn't available. Press Install Mesh Importer at the top of the "
+               "Finals panel. If you just removed or updated a copy of it, restart Blender.")
     # bpy.ops looks operators up lazily, so hasattr() is always True; ask for
     # the operator's type to find out whether it's really registered.
     try:

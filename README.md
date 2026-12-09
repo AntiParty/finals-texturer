@@ -7,6 +7,9 @@ death statues and props.
 Most of the game's shaders were rebuilt from the game's own compiled shaders and checked pixel by pixel
 against them, so items look the way they do in the store, not like flat texture dumps.
 
+> This is [AntiParty](https://github.com/AntiParty)'s fork of
+> [Finals Texturer](https://github.com/JeremyHedgehog/finals-texturer), with extra features and easier setup.
+>
 > Fan project, not affiliated with or endorsed by Embark Studios. All game assets belong to Embark Studios.
 > Use what you import for personal projects, renders and fan art, and don't redistribute the game's files.
 
@@ -18,6 +21,7 @@ against them, so items look the way they do in the store, not like flat texture 
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [First-time setup](#first-time-setup)
+- [Added in this fork](#added-in-this-fork)
 - [Using the add-on](#using-the-add-on)
   - [Panel layout](#panel-layout)
   - [Getting game files: Export Now](#getting-game-files-export-now)
@@ -58,43 +62,56 @@ It also covers:
 
 ## Requirements
 
-- **Blender 4.2 or newer.** Developed and tested on Blender 5.1.
-- **[FModel](https://fmodel.app/), set up for THE FINALS.** The game must load in FModel with its AES key and
-  mappings file (`.usmap`). The add-on reads FModel's settings but never stores or prints the key.
-- **The PSK importer add-on** ([io_scene_psk_psa](https://github.com/DarklightGames/io_scene_psk_psa)), which
-  imports the game's meshes. Install and enable it in Blender before using Finals Texturer.
-- **For Export Now (recommended):** Windows and the **.NET 10 runtime**. Current FModel versions need .NET 10
-  as well, so if FModel runs, Export Now can run too. On other systems you can still export with FModel by
-  hand (see [Copy Path](#getting-game-files-export-now)).
-- **Optional:** [Auto-Rig Pro](https://blendermarket.com/products/auto-rig-pro) 3.77.43+ for the control-rig
-  button in the Rigging tab.
+- **Windows**, and **THE FINALS** installed.
+- **Blender 4.2 or newer** (this fork's changes were tested on 5.3).
+- **[FModel](https://fmodel.app/)**, with THE FINALS opened in it once, including its AES key and mappings file
+  (`.usmap`). The add-on reads these from FModel's settings and never stores or prints the key. This project
+  doesn't provide keys or mappings.
+- The **[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)**. Current FModel versions
+  need it too, so you most likely have it already.
+
+On macOS and Linux you can import files exported with FModel by hand, but **Export Now** isn't available.
 
 ---
 
 ## Installation
 
-1. Download the latest `finals_texturer-<version>.zip` from the
-   [Releases page](https://github.com/JeremyHedgehog/finals-texturer/releases). Don't unzip it.
-2. In Blender: **Edit → Preferences → Get Extensions**, open the drop-down menu (top right) and choose
-   **Install from Disk…**, then pick the zip.
-3. Make sure the PSK importer add-on is installed and enabled too.
+1. Download `finals_texturer-<version>.zip` from this fork's
+   [Releases page](https://github.com/AntiParty/finals-texturer/releases). Don't unzip it.
+2. Drag the zip onto the Blender window and confirm. (Or: **Edit → Preferences → Get Extensions**, the
+   drop-down at the top right, **Install from Disk…**)
+3. In the 3D Viewport press **N** and open the **Finals** tab.
 
-To update, click **Update Now** when the Finals panel shows *Update available* (it checks GitHub once per
-Blender session; needs **Allow Online Access** in Preferences → System → Network), or install the newer zip
-the same way. Your settings are kept. Restart Blender after updating.
+If you have the original Finals Texturer installed, this replaces it.
 
 ---
 
 ## First-time setup
 
-1. Open the sidebar in the 3D Viewport (**N**) and go to the **Finals** tab.
-2. In **Edit → Preferences → Add-ons → Finals Texturer**, set **FModel Export Folder** to FModel's
-   `Output\Exports` folder (the folder that contains `Discovery`).
-3. In any tab, click **Check Setup**. It shows whether the add-on found FModel, your game files and the
-   Export Now helper, and what to fix if not.
+Usually there is nothing to type in:
 
-That's it. You don't need to export anything from FModel up front: the add-on lists every item in the game
-(from a name list shipped with it) and fetches what's missing when you want it.
+- **FModel Export Folder** is filled in from FModel's settings.
+- If something is still missing, a **Finish setup** box at the top of the panel says what:
+  - **Install Mesh Importer** downloads and enables the free
+    [PSK importer](https://github.com/DarklightGames/io_scene_psk_psa) from extensions.blender.org. Blender's
+    **Preferences → System → Network → Allow Online Access** has to be on.
+  - If FModel isn't ready, set THE FINALS up in FModel, then click **Check Again**.
+  - **Get Shared Textures** fetches the textures all faces and weapons share (up to 160 MB, once).
+- Keep the export folder path short. Windows can't open files whose full path is over 260 characters, and the
+  game's own file paths are long.
+
+You don't need to export anything from FModel up front: pick an item and click **Export Now**.
+
+---
+
+## Added in this fork
+
+- **Emotes** tab: play the game's emotes on your character.
+- **Lobby** tab: the home-screen stage with its camera and lights.
+- **Studio** tab: light and render a thumbnail or transparent PNG.
+- **First Person** mode in the Posing tab.
+- **Sights and reticles** for weapons.
+- **Save Outfit / Load Outfit**: keep a character's look in a small file.
 
 ---
 
@@ -264,7 +281,7 @@ Import Size is also in each tab's Options fold-out.
 
 | Problem | What to do |
 |---|---|
-| "The PSK importer isn't available" | Install and enable the io_scene_psk_psa add-on |
+| "The PSK mesh importer isn't available" | Press **Install Mesh Importer** at the top of the Finals panel |
 | Export Now is greyed out or reports a problem | Click **Check Setup**. FModel must be set up for THE FINALS (game folder, AES key, mappings), and the .NET 10 runtime installed |
 | "Material files need re-saving" | FModel's mesh export overwrote some material files with a reduced format. Click **Export Now**, which replaces them, or in FModel run **Save Properties (.json)** on that folder |
 | Items show as "not exported" after exporting in FModel | Click **Rescan** |

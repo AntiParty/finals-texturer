@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 
 id = "finals_texturer"
-version = "0.24.0-fp.sights.27"
-name = "Finals Texturer"
-tagline = "Rebuild The Finals clothing materials from FModel exports"
+version = "0.26.0"
+name = "Finals Texturer (AntiParty fork)"
+tagline = "Import The Finals characters and cosmetics from your game files"
 maintainer = "Finals Texturer contributors"
 type = "add-on"
 
@@ -13,4 +13,4 @@ license = ["SPDX:GPL-3.0-or-later"]
 
 [permissions]
 files = "Read FModel exports, write files exported with Export Now"
-network = "Check GitHub for new releases and download updates"
+network = "Check GitHub for updates, download the mesh importer on request"

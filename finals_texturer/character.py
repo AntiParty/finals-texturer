@@ -256,8 +256,11 @@ def _face_items(self, context):
     hit = _items_cache.get(key)
     if hit is not None:
         return hit
-    items, used = [], set()
-    for f in faces(root):
+    items, used = [], {0}
+    every = faces(root)
+    # a new scene starts on an ordinary human face ("Head 1")
+    default = next((f for f in every if f["id"].endswith("/DA_Head_Face_01_Base.json")), every[0] if every else None)
+    for f in every:
         level, text, _folders = status(root, f, cls)
         # Stable per face but small: the UI passes enum values through a float,
         # and large numbers (e.g. a full CRC) come back changed, so a picked
@@ -266,6 +269,8 @@ def _face_items(self, context):
         while num in used:
             num = (num + 1) % 1_000_000
         used.add(num)
+        if f is default:
+            num = 0                       # 0 is what an untouched dropdown shows
         items.append((f["id"], f["name"], f"{f['id']} · {text}", READY_ICON[level], num))
     if not items:
         items.append(("NONE", "No faces found", "Export Characters/Heads from FModel", "ERROR", 0))

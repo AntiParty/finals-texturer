@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Finals Texturer",
     "author": "Finals Texturer contributors",
-    "version": (0, 24, 0),
+    "version": (0, 26, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Finals",
     "description": "Imports The Finals clothing (.psk) and rebuilds its layered materials from FModel exports",
@@ -16,7 +16,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy_extras.io_utils import ImportHelper
 
-from . import (browse, character, clothing_tab, emotes_tab, exporter, first_person, importer, library_ui, lobby_tab, objects_tab,
+from . import (browse, character, clothing_tab, emotes_tab, exporter, first_person, firstrun, importer, library_ui, lobby_tab, objects_tab,
                outfits, poses_tab, rigging, search, studio, teams, ui, updater, weapons)
 from .ue_assets import AssetFinder, Log
 
@@ -207,6 +207,7 @@ class FT_PT_panel(bpy.types.Panel):
     def draw(self, context):
         lay = self.layout
         updater.draw_banner(lay)
+        firstrun.draw(lay, _root(context))
         # Shared by all tabs: every import reads from the Exports folder.
         p = _prefs(context)
         root = _root(context)
@@ -255,6 +256,7 @@ def register():
     for c in CLASSES:
         bpy.utils.register_class(c)
     updater.register(lambda: getattr(_prefs(None), "check_updates", True))
+    firstrun.register(lambda: _prefs(None))
     library_ui.register(_root, ADDON_ID, _report)
     clothing_tab.register(_root, _report)
     outfits.register(_root, _report)
@@ -309,6 +311,7 @@ def unregister():
     del bpy.types.Scene.ft_number
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)
+    firstrun.unregister()
     updater.unregister()
     browse.unregister()
     search.unregister()
