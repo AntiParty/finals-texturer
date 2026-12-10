@@ -40,6 +40,13 @@ provider.Initialize();
 provider.SubmitKey(new FGuid(), new FAesKey(Env("FT_AES")));
 provider.PostMount();
 
+if (args[1] == "--list")
+{   // every file path in the mounted game, one per line (to compare game versions)
+    var paths = provider.Files.Values.Select(f => f.Path).OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList();
+    File.WriteAllLines(Path.Combine(outRoot, "files.txt"), paths);
+    Console.WriteLine($"listed {paths.Count} files");
+    return;
+}
 if (args[1] == "--probe") { Probe.Libraries(provider, outRoot); return; }
 if (args[1] == "--dump") { Dump.Run(provider, outRoot, args.Skip(2).ToArray()); return; }
 

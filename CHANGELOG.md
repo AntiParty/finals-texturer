@@ -8,6 +8,14 @@ This fork numbers its own versions, separate from the original project
 - Set the version in both `finals_texturer/blender_manifest.toml` and `bl_info` in
   `finals_texturer/__init__.py`, and add its section here. The release uses that section as its notes.
 
+## 1.0.1
+
+- Item names updated for the December 10 game update: the holiday outfits (Santa, Yule Goat, Abominable
+  Snowman and others), about 100 new clothing items and the new weapon and gadget skins now show up in
+  search and the pickers.
+- New shader for the Glacial Yield skins (AKM, BFR Titan, M11): cracked, glowing ice instead of plain
+  grey. Built from the game's own shader; the cracks spreading as you shoot are left out.
+
 ## 1.0.0
 
 Based on the original project's 0.24.0. First version with this fork's own numbering.

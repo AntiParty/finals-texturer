@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "finals_texturer"
-version = "1.0.0"
+version = "1.0.1"
 name = "Finals Texturer (AntiParty fork)"
 tagline = "Import The Finals characters and cosmetics from your game files"
 maintainer = "Finals Texturer contributors"

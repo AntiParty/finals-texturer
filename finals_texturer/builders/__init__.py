@@ -19,6 +19,7 @@ from .weapon import build_weapon, build_weapon_fx, build_weapon_preset, build_we
 from .weapon_rank import build_weapon_crystal, build_weapon_fresnel
 from .weapon_progression import build_weapon_progression
 from .weapon_lavalamp import build_lava_lamp
+from .weapon_ice import build_ice
 from .screen import build_lens_glass, build_multi_screen, build_weapon_screen
 from .objects import (build_atk_4materials, build_atk_button, build_atk_canister, build_cashout_prop,
                       build_character_totem, build_decal_branding, build_object_glass, build_progress_light,
@@ -59,6 +60,7 @@ BUILDERS = {
     defaults.WEAPON_CRYSTAL: build_weapon_crystal,
     defaults.WEAPON_PROGRESSION: build_weapon_progression,
     defaults.WEAPON_LAVALAMP: build_lava_lamp,
+    defaults.WEAPON_ICE: build_ice,
     defaults.OBJ_CANISTER: build_atk_canister,
     defaults.OBJ_CASHOUT: build_cashout_prop,
     defaults.OBJ_PROGRESS: build_progress_light,

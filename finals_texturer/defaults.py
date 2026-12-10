@@ -102,6 +102,7 @@ LENS_GLASS = "LENS_GLASS"        # M_LensGlass_Translucent (sight windows)
 WEAPON_FRESNEL = "WEAPON_FRESNEL"  # M_LegendaryWeaponFresnel (Platinum rank, legendary fresnel skins)
 WEAPON_CRYSTAL = "WEAPON_CRYSTAL"  # M_Diamond_Weapon (Diamond / Ruby / Emerald ranks, crystal skins)
 WEAPON_LAVALAMP = "WEAPON_LAVALAMP"  # M_LegendaryWeapon_LavaLamp (Glo-Wave: the glowing lava lamp tubes)
+WEAPON_ICE = "WEAPON_ICE"      # M_LegendaryWeapon_Ice_01 (Glacial Yield: cracked glowing ice)
 WEAPON_PROGRESSION = "WEAPON_PROGRESSION"  # M_WeaponProgression (SkyVoid swirl skins)
 WEAPON_FX = "WEAPON_FX"      # other weapon effect masters (diamond, fresnel, glitch…), approximate
 OBJ_CANISTER = "OBJ_CANISTER"  # M_ATK_Canister_01 (arena barrels / canisters)
@@ -151,6 +152,7 @@ _KNOWN = [
     ("m_diamond_weapon", WEAPON_CRYSTAL, "M_Diamond_Weapon"),
     ("m_weaponprogression", WEAPON_PROGRESSION, "M_WeaponProgression"),
     ("m_legendaryweapon_lavalamp", WEAPON_LAVALAMP, "M_LegendaryWeapon_LavaLamp"),
+    ("m_legendaryweapon_ice", WEAPON_ICE, "M_LegendaryWeapon_Ice_01"),
     ("m_weapon_base", WEAPON, "M_Weapon_Base_5Layers"),
     ("m_weaponpreset", WEAPON_PRESET, "M_WeaponPreset_CR+NOM"),
     ("m_weapontext", WEAPON_TEXT, "M_WeaponText"),
